@@ -4,7 +4,7 @@ import at.mpichler.aoc.lib.Day
 import at.mpichler.aoc.lib.PartSolution
 
 open class Part2A : PartSolution() {
-    lateinit var ranges: List<LongRange>
+    internal lateinit var ranges: List<LongRange>
 
     override fun parseInput(text: String) {
         ranges = text.split(",").map {

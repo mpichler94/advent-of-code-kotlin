@@ -4,7 +4,7 @@ import at.mpichler.aoc.lib.Day
 import at.mpichler.aoc.lib.PartSolution
 
 open class Part3A : PartSolution() {
-    lateinit var banks: List<List<Int>>
+    internal lateinit var banks: List<List<Int>>
 
     override fun parseInput(text: String) {
         banks = text.split("\n").map { it.map { it.digitToInt() } }

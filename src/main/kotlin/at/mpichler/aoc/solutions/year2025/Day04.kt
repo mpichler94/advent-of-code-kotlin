@@ -12,7 +12,7 @@ import org.jetbrains.kotlinx.multik.ndarray.operations.mapMultiIndexed
 import org.jetbrains.kotlinx.multik.ndarray.operations.sum
 
 open class Part4A : PartSolution() {
-    lateinit var grid: D2Array<Int>
+    internal lateinit var grid: D2Array<Int>
 
     override fun parseInput(text: String) {
         val lines = text.trim().split("\n")
