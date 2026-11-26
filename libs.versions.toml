@@ -1,0 +1,14 @@
+[versions]
+kotlin-logging = "7.0.13"
+logback = "1.5.21"
+jsoup = "1.21.2"
+kotest = "6.0.7"
+multik = "0.2.3"
+
+[libraries]
+kotlin-logging-jvm = { module = "io.github.oshai:kotlin-logging-jvm", version.ref = "kotlin-logging" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5", version.ref = "kotest" }
+multik-core = { module = "org.jetbrains.kotlinx:multik-core", version.ref = "multik" }
+multik-default = { module = "org.jetbrains.kotlinx:multik-default", version.ref = "multik" }

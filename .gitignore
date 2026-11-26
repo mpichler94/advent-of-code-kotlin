@@ -1,20 +1,11 @@
-### Gradle ###
-.gradle
-build/
-!gradle/wrapper/gradle-wrapper.jar
-!**/src/main/**/build/
-!**/src/test/**/build/
+/build/
+/.gradle/
+.idea/
+/.junie/mcp/mcp.json
+
+### Kotlin Toolchain ###
 
 ### Kotlin ###
 *.class
 *.log
 *.jar
-
-hs_err_pid*
-replay_pid*
-
-### VS Code ###
-.vscode/
-
-### Mac OS ###
-.DS_Store

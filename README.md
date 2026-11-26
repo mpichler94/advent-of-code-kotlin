@@ -1,7 +1,7 @@
 # advent-of-code-kotlin
 
 ![GitHub](https://img.shields.io/github/license/mpichler94/advent-of-code-kotlin)
-![Static Badge](https://img.shields.io/badge/Kotlin-1.9.20-blue)
+![Static Badge](https://img.shields.io/badge/Kotlin-2.2.21-blue)
 ![womm](https://cdn.rawgit.com/nikku/works-on-my-machine/v0.2.0/badge.svg)
 ![GitHub last commit (by committer)](https://img.shields.io/github/last-commit/mpichler94/advent-of-code-kotlin)
 
@@ -17,9 +17,19 @@ probably move them to a separate repository at some point.
 
 # Install and Run
 
-No specific installation is needed, you only need a somewhat recent Java Runtime.
-I will not give any specific version constraints, but would recommend at least
-version 1.8.
+The project targets Java 17. Kotlin Toolchain provisions the JDK for builds; running compiled output requires Java 17 or newer.
+
+## Build
+
+This project uses Kotlin Toolchain `0.14.1`. The repository wrapper downloads the pinned CLI automatically.
+
+Build the project from the repository root with:
+
+```shell
+./kotlin build
+```
+
+The existing test executes a puzzle solution and may access Advent of Code using the configured session token.
 
 The library is not yet available on Maven, so you need to check out or download 
 the repository and add the source files to your project manually.

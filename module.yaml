@@ -1,0 +1,18 @@
+product: jvm/app
+layout: maven-like
+
+dependencies:
+  - $libs.kotlin.logging.jvm
+  - $libs.jsoup
+  - $libs.kotest.runner.junit5
+  - $libs.multik.core
+  - $libs.multik.default
+  - $libs.logback.classic: runtime-only
+
+settings:
+  jvm:
+    jdk:
+      version: 17
+    mainClass: at.mpichler.aoc.solutions.year2021.Day01Kt
+  kotlin:
+    version: 2.2.21
