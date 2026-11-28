@@ -4,7 +4,6 @@ import org.jetbrains.kotlinx.multik.ndarray.data.D2Array
 import org.jetbrains.kotlinx.multik.ndarray.data.get
 import org.jetbrains.kotlinx.multik.ndarray.data.set
 
-
 operator fun D2Array<Int>.get(pos: Vector2i): Int {
     return this[pos.y, pos.x]
 }
@@ -13,11 +12,11 @@ operator fun D2Array<Int>.set(pos: Vector2i, value: Int) {
     this[pos.y, pos.x] = value
 }
 
-fun <T>D2Array<T>.neighborPositions(
+fun <T> D2Array<T>.neighborPositions(
     pos: Vector2i,
     distance: Int = 1,
     diagonals: Boolean = false,
-    zeroMove: Boolean = false
+    zeroMove: Boolean = false,
 ): Sequence<Vector2i> {
     val width = this.shape[1]
     val height = this.shape[0]
@@ -56,11 +55,11 @@ fun <T>D2Array<T>.neighborPositions(
     }
 }
 
-fun <T>D2Array<T>.neighbors(
+fun <T> D2Array<T>.neighbors(
     pos: Vector2i,
     distance: Int = 1,
     diagonals: Boolean = false,
-    zeroMove: Boolean = false
+    zeroMove: Boolean = false,
 ): Sequence<T> {
     return neighborPositions(pos, distance, diagonals, zeroMove).map { get(it.y, it.x) }
 }

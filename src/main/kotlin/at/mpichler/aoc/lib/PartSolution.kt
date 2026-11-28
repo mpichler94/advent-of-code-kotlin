@@ -4,9 +4,7 @@ import kotlin.time.TimeSource
 import kotlin.time.measureTime
 import kotlin.time.measureTimedValue
 
-/**
- * Specifies the individual parts of a Puzzle.
- */
+/** Specifies the individual parts of a Puzzle. */
 enum class Part(
     val value: Int,
 ) {
@@ -19,6 +17,7 @@ enum class Part(
 
 /**
  * Specifies a custom test case for a puzzle.
+ *
  * @property input The input for the solution.
  * @property result The expected result for the input.
  * @property name Custom name shown in logs
@@ -29,9 +28,7 @@ data class Test(
     val name: String,
 )
 
-/**
- * Implements the solution for a part of a puzzle.
- */
+/** Implements the solution for a part of a puzzle. */
 abstract class PartSolution {
     companion object {
         private const val GREEN = "${27.toChar()}[32m"
@@ -44,43 +41,38 @@ abstract class PartSolution {
     }
 
     /**
-     * Parse the input for the puzzle. This input may be the example input or the
-     * input for the actual puzzle. The input is the raw string and not trimmed.
+     * Parse the input for the puzzle. This input may be the example input or the input for the actual puzzle. The input
+     * is the raw string and not trimmed.
      */
     abstract fun parseInput(text: String)
 
-    /**
-     * Here you can do any configuration before the [compute] function is called.
-     */
+    /** Here you can do any configuration before the [compute] function is called. */
     open fun config() { // May be overridden to do configuration before compute
     }
 
     /**
      * This function computes the solution for the puzzle.
+     *
      * @return Puzzle solution as string without padding or newlines.
      */
     abstract fun compute(): Any
 
     /**
-     * Return custom tests that are executed additionally to the example to test
-     * your implementation before it is executed with the actual puzzle input.
+     * Return custom tests that are executed additionally to the example to test your implementation before it is
+     * executed with the actual puzzle input.
      */
     open fun tests(): Sequence<Test> = sequenceOf()
 
     /**
-     * Return the example input for the puzzle. The example is used to test your
-     * implementation before it is executed with the real puzzle input.
+     * Return the example input for the puzzle. The example is used to test your implementation before it is executed
+     * with the real puzzle input.
      *
-     * The example input will be gathered from the Advent of Code website but in
-     * some cases this input may not be correct or what you expect, in these cases
-     * you can override this method to supply custom example input.
-     *
+     * The example input will be gathered from the Advent of Code website but in some cases this input may not be
+     * correct or what you expect, in these cases you can override this method to supply custom example input.
      */
     open fun getExampleInput(): String? = null
 
-    /**
-     * Return the expected result for the example input.
-     */
+    /** Return the expected result for the example input. */
     abstract fun getExampleAnswer(): Any
 
     internal fun run(puzzle: Puzzle, part: Part) {
@@ -121,11 +113,10 @@ abstract class PartSolution {
         val timeSource = TimeSource.Monotonic
         val start = timeSource.markNow()
 
-        val tests =
-            buildList {
-                add(Test(exampleInput, getExampleAnswer().toString(), "Example"))
-                addAll(tests())
-            }
+        val tests = buildList {
+            add(Test(exampleInput, getExampleAnswer().toString(), "Example"))
+            addAll(tests())
+        }
 
         val passedTests = tests.map { executeTest(it) }.count { it }
 

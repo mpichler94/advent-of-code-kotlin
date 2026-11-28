@@ -1,12 +1,12 @@
 package at.mpichler.aoc.solutions.year2022
 
 import at.mpichler.aoc.lib.*
+import kotlin.math.max
+import kotlin.math.min
 import org.jetbrains.kotlinx.multik.api.mk
 import org.jetbrains.kotlinx.multik.api.zeros
 import org.jetbrains.kotlinx.multik.ndarray.data.D2Array
 import org.jetbrains.kotlinx.multik.ndarray.data.set
-import kotlin.math.max
-import kotlin.math.min
 
 open class Part14A : PartSolution() {
     open var voidY: Int = 0
@@ -94,7 +94,6 @@ open class Part14A : PartSolution() {
     override fun getExampleAnswer(): Int {
         return 24
     }
-
 }
 
 class Part14B : Part14A() {

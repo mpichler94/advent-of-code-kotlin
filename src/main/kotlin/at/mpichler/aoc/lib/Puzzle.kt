@@ -1,8 +1,6 @@
 package at.mpichler.aoc.lib
 
-/**
- * Handles the execution of the [PartSolution]s for a single puzzle-day.
- */
+/** Handles the execution of the [PartSolution]s for a single puzzle-day. */
 internal class Puzzle(
     private val year: Int,
     private val day: Int,

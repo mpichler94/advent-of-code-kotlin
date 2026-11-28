@@ -26,7 +26,9 @@ open class Part4A : PartSolution() {
     }
 
     internal data class Card(val winningNumbers: List<Int>, val numbers: List<Int>) {
-        val matches get() = winningNumbers.intersect(numbers.toSet()).size
+        val matches
+            get() = winningNumbers.intersect(numbers.toSet()).size
+
         val points: Int
             get() {
                 val matches = this.matches

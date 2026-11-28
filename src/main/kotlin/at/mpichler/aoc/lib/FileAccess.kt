@@ -2,17 +2,13 @@ package at.mpichler.aoc.lib
 
 import java.io.File
 
-/**
- * Handles access to the cached files and session token.
- */
+/** Handles access to the cached files and session token. */
 internal object FileAccess {
     private val HOME_DIR = System.getProperty("user.home", "")
     private val CONFIG_DIR = "$HOME_DIR/.config/adventofcode"
     private val TOKEN_PATH = "$CONFIG_DIR/token"
 
-    /**
-     * Get the session token stored in the file "~/.config/adventofcode/token".
-     */
+    /** Get the session token stored in the file "~/.config/adventofcode/token". */
     fun getToken(): String {
         val sessionFile = File(TOKEN_PATH)
         return sessionFile.readText()

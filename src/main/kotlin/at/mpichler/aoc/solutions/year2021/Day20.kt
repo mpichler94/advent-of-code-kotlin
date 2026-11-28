@@ -41,10 +41,10 @@ open class Part20A : PartSolution() {
     }
 
     private fun getWindow(cX: Int, cY: Int, background: Int): List<List<Int>> {
-        val window = List(3) { MutableList(3) { background} }
+        val window = List(3) { MutableList(3) { background } }
 
-        for (y in cY - 1..cY+1) {
-            for (x in cX - 1 .. cX + 1) {
+        for (y in cY - 1..cY + 1) {
+            for (x in cX - 1..cX + 1) {
                 if (y < 0 || y >= image.size || x < 0 || x >= image.first().size) {
                     continue
                 }
@@ -60,7 +60,7 @@ open class Part20A : PartSolution() {
         for (i in flattened.indices) {
             index += flattened[i] shl (8 - i)
         }
-        return  lut[index]
+        return lut[index]
     }
 
     override fun getExampleAnswer(): Int {

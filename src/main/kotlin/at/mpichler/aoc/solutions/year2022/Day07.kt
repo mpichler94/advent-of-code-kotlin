@@ -3,7 +3,6 @@ package at.mpichler.aoc.solutions.year2022
 import at.mpichler.aoc.lib.Day
 import at.mpichler.aoc.lib.PartSolution
 
-
 open class Part7A : PartSolution() {
     private lateinit var commands: List<Command>
     internal lateinit var tree: File
@@ -82,7 +81,8 @@ open class Part7A : PartSolution() {
             8033020 d.log
             5626152 d.ext
             7214296 k
-        """.trimIndent()
+        """
+            .trimIndent()
     }
 
     override fun getExampleAnswer(): Int {
@@ -93,11 +93,12 @@ open class Part7A : PartSolution() {
 
     data class Cd(val arg: String) : Command() {
         fun apply(currentDir: File): File {
-            val result = if (arg.endsWith("..")) {
-                currentDir.parent as File
-            } else {
-                currentDir.getFile(arg)
-            }
+            val result =
+                if (arg.endsWith("..")) {
+                    currentDir.parent as File
+                } else {
+                    currentDir.getFile(arg)
+                }
             return result
         }
     }

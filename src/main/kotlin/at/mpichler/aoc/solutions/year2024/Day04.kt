@@ -15,17 +15,18 @@ open class Part4A : PartSolution() {
 
     override fun getExampleInput(): String? =
         """
-            MMMSXXMASM
-            MSAMXMSMSA
-            AMXSXMAAMM
-            MSAMASMSMX
-            XMASAMXAMM
-            XXAMMXXAMA
-            SMSMSASXSS
-            SAXAMASAAA
-            MAMMMXMMMM
-            MXMXAXMASX
-        """.trimIndent()
+        MMMSXXMASM
+        MSAMXMSMSA
+        AMXSXMAAMM
+        MSAMASMSMX
+        XMASAMXAMM
+        XXAMMXXAMA
+        SMSMSASXSS
+        SAXAMASAAA
+        MAMMMXMMMM
+        MXMXAXMASX
+        """
+            .trimIndent()
 
     override fun getExampleAnswer() = 18
 
@@ -64,10 +65,7 @@ class Part4B : Part4A() {
 
     override fun compute(): Int =
         puzzle.indices.sumOf { y ->
-            puzzle[y]
-                .indices
-                .filter { x -> puzzle[y][x] == 'A' }
-                .count { x -> matches(Vector2i(x, y)) }
+            puzzle[y].indices.filter { x -> puzzle[y][x] == 'A' }.count { x -> matches(Vector2i(x, y)) }
         }
 
     private fun matches(start: Vector2i): Boolean {
@@ -92,13 +90,12 @@ class Part4B : Part4A() {
         return mCount == 2 && sCount == 2 && (mPos[0].x == mPos[1].x || mPos[0].y == mPos[1].y)
     }
 
-    private fun neighbors(pos: Vector2i): List<Vector2i> =
-        buildList {
-            add(Vector2i(pos.x - 1, pos.y - 1))
-            add(Vector2i(pos.x - 1, pos.y + 1))
-            add(Vector2i(pos.x + 1, pos.y - 1))
-            add(Vector2i(pos.x + 1, pos.y + 1))
-        }
+    private fun neighbors(pos: Vector2i): List<Vector2i> = buildList {
+        add(Vector2i(pos.x - 1, pos.y - 1))
+        add(Vector2i(pos.x - 1, pos.y + 1))
+        add(Vector2i(pos.x + 1, pos.y - 1))
+        add(Vector2i(pos.x + 1, pos.y + 1))
+    }
 }
 
 fun main() {

@@ -12,7 +12,6 @@ open class Part22A : PartSolution() {
     lateinit var board: D2Array<Int>
     lateinit var path: List<String>
 
-
     override fun parseInput(text: String) {
         val board = mutableListOf<MutableList<Int>>()
         val lines = text.trimEnd().split("\n")
@@ -75,11 +74,12 @@ open class Part22A : PartSolution() {
         var direction = 0
         for (instruction in path) {
             if (instruction.first().isLetter()) {
-                direction = if (instruction == "R") {
-                    (direction + 1).mod(4)
-                } else {
-                    (direction - 1).mod(4)
-                }
+                direction =
+                    if (instruction == "R") {
+                        (direction + 1).mod(4)
+                    } else {
+                        (direction - 1).mod(4)
+                    }
                 continue
             }
 
@@ -160,7 +160,6 @@ open class Part22A : PartSolution() {
     override fun getExampleAnswer(): Int {
         return 6032
     }
-
 }
 
 class Part22B : Part22A() {
@@ -174,40 +173,42 @@ class Part22B : Part22A() {
             sides = listOf(9 to 1, 1 to 5, 5 to 5, 9 to 5, 9 to 9, 13 to 9) // Start positions of cube sides
             // 0r 1d 2l 3u
             // dict with (side, direction) as key -> adjacent (side, direction) as value
-            transitions = mapOf(
-                Pair(0, 0) to Pair(5, 2),
-                Pair(0, 2) to Pair(2, 1),
-                Pair(0, 3) to Pair(1, 1),
-                Pair(1, 2) to Pair(6, 3),
-                Pair(1, 3) to Pair(0, 1),
-                Pair(2, 1) to Pair(4, 0),
-                Pair(2, 3) to Pair(0, 0),
-                Pair(3, 0) to Pair(5, 1),
-                Pair(4, 1) to Pair(1, 3),
-                Pair(4, 2) to Pair(2, 3),
-                Pair(5, 0) to Pair(0, 2),
-                Pair(5, 1) to Pair(1, 0),
-                Pair(5, 3) to Pair(3, 2),
-            )
+            transitions =
+                mapOf(
+                    Pair(0, 0) to Pair(5, 2),
+                    Pair(0, 2) to Pair(2, 1),
+                    Pair(0, 3) to Pair(1, 1),
+                    Pair(1, 2) to Pair(6, 3),
+                    Pair(1, 3) to Pair(0, 1),
+                    Pair(2, 1) to Pair(4, 0),
+                    Pair(2, 3) to Pair(0, 0),
+                    Pair(3, 0) to Pair(5, 1),
+                    Pair(4, 1) to Pair(1, 3),
+                    Pair(4, 2) to Pair(2, 3),
+                    Pair(5, 0) to Pair(0, 2),
+                    Pair(5, 1) to Pair(1, 0),
+                    Pair(5, 3) to Pair(3, 2),
+                )
         } else {
             sideLen = 50
             sides = listOf(51 to 1, 101 to 1, 51 to 51, 1 to 101, 51 to 101, 1 to 151)
-            transitions = mapOf(
-                Pair(0, 2) to Pair(3, 0),
-                Pair(0, 3) to Pair(5, 0),
-                Pair(1, 0) to Pair(4, 2),
-                Pair(1, 1) to Pair(2, 2),
-                Pair(1, 3) to Pair(5, 3),
-                Pair(2, 0) to Pair(1, 3),
-                Pair(2, 2) to Pair(3, 1),
-                Pair(3, 2) to Pair(0, 0),
-                Pair(3, 3) to Pair(2, 0),
-                Pair(4, 0) to Pair(1, 2),
-                Pair(4, 1) to Pair(5, 2),
-                Pair(5, 0) to Pair(4, 3),
-                Pair(5, 1) to Pair(1, 1),
-                Pair(5, 2) to Pair(0, 1),
-            )
+            transitions =
+                mapOf(
+                    Pair(0, 2) to Pair(3, 0),
+                    Pair(0, 3) to Pair(5, 0),
+                    Pair(1, 0) to Pair(4, 2),
+                    Pair(1, 1) to Pair(2, 2),
+                    Pair(1, 3) to Pair(5, 3),
+                    Pair(2, 0) to Pair(1, 3),
+                    Pair(2, 2) to Pair(3, 1),
+                    Pair(3, 2) to Pair(0, 0),
+                    Pair(3, 3) to Pair(2, 0),
+                    Pair(4, 0) to Pair(1, 2),
+                    Pair(4, 1) to Pair(5, 2),
+                    Pair(5, 0) to Pair(4, 3),
+                    Pair(5, 1) to Pair(1, 1),
+                    Pair(5, 2) to Pair(0, 1),
+                )
         }
     }
 
@@ -218,11 +219,12 @@ class Part22B : Part22A() {
         var i = 0
         for (instruction in path) {
             if (instruction.first().isLetter()) {
-                direction = if (instruction == "R") {
-                    (direction + 1).mod(4)
-                } else {
-                    (direction - 1).mod(4)
-                }
+                direction =
+                    if (instruction == "R") {
+                        (direction + 1).mod(4)
+                    } else {
+                        (direction - 1).mod(4)
+                    }
                 i += 1
                 continue
             }
@@ -283,7 +285,7 @@ class Part22B : Part22A() {
 
                     2 -> {
                         newX = newOrigin.first + sideLen - 1
-                        newY = newOrigin.second + origin.second +  sideLen - 1 - pos.y
+                        newY = newOrigin.second + origin.second + sideLen - 1 - pos.y
                     }
 
                     3 -> {

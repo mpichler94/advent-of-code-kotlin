@@ -48,7 +48,7 @@ open class Part24A : PartSolution() {
         blizzardCache = mutableMapOf()
     }
 
-    @Suppress("kotlin:S6611")   // value is always present in map
+    @Suppress("kotlin:S6611") // value is always present in map
     private fun blizzards(time: Int): Set<Vector2i> {
         if (time in blizzardCache) {
             return blizzardCache[time]!!
@@ -96,13 +96,14 @@ open class Part24A : PartSolution() {
 
     override fun getExampleInput(): String? {
         return """
-            #.######
-            #>>.<^<#
-            #.<..<<#
-            #>v.><>#
-            #<^v^^>#
-            ######.#
-        """.trimIndent()
+        #.######
+        #>>.<^<#
+        #.<..<<#
+        #>v.><>#
+        #<^v^^>#
+        ######.#
+        """
+            .trimIndent()
     }
 
     override fun getExampleAnswer(): Int {
@@ -143,18 +144,22 @@ open class Part24A : PartSolution() {
     }
 
     data class State(val pos: Vector2i, val time: Int) {
-        val x get() = pos.x
-        val y get() = pos.y
+        val x
+            get() = pos.x
+
+        val y
+            get() = pos.y
     }
 }
 
 class Part24B : Part24A() {
     override fun compute(): Int {
-        val paths = listOf(
-            Pair(Vector2i(start, -1), Vector2i(goal, height)),
-            Pair(Vector2i(goal, height), Vector2i(start, -1)),
-            Pair(Vector2i(start, -1), Vector2i(goal, height))
-        )
+        val paths =
+            listOf(
+                Pair(Vector2i(start, -1), Vector2i(goal, height)),
+                Pair(Vector2i(goal, height), Vector2i(start, -1)),
+                Pair(Vector2i(start, -1), Vector2i(goal, height)),
+            )
         var totalTime = 0
         for ((start, end) in paths) {
             val traversal = AStar(this::nextEdges, getHeuristic(end))

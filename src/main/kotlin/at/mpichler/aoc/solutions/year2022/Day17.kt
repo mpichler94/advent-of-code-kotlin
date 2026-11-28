@@ -21,22 +21,23 @@ open class Part17A : PartSolution() {
     }
 
     override fun config() {
-        rocks = listOf(
-            // -
-            listOf(listOf(1), listOf(1), listOf(1), listOf(1)),
+        rocks =
+            listOf(
+                // -
+                listOf(listOf(1), listOf(1), listOf(1), listOf(1)),
 
-            // +
-            listOf(listOf(0, 1, 0), listOf(1, 1, 1), listOf(0, 1, 0)),
+                // +
+                listOf(listOf(0, 1, 0), listOf(1, 1, 1), listOf(0, 1, 0)),
 
-            // J
-            listOf(listOf(0, 0, 1), listOf(0, 0, 1), listOf(1, 1, 1)),
+                // J
+                listOf(listOf(0, 0, 1), listOf(0, 0, 1), listOf(1, 1, 1)),
 
-            // I
-            listOf(listOf(1, 1, 1, 1)),
+                // I
+                listOf(listOf(1, 1, 1, 1)),
 
-            // #
-            listOf(listOf(1, 1), listOf(1, 1)),
-        )
+                // #
+                listOf(listOf(1, 1), listOf(1, 1)),
+            )
         rockIterator = CyclicIterator(rocks)
 
         cave = mutableListOf(mutableListOf(1, 1, 1, 1, 1, 1, 1))

@@ -7,10 +7,11 @@ open class Part2A : PartSolution() {
     internal lateinit var ranges: List<LongRange>
 
     override fun parseInput(text: String) {
-        ranges = text.split(",").map {
-            val (start, end) = it.split("-").map { it.trim().toLong() }
-            LongRange(start, end)
-        }
+        ranges =
+            text.split(",").map {
+                val (start, end) = it.split("-").map { it.trim().toLong() }
+                LongRange(start, end)
+            }
     }
 
     override fun getExampleAnswer() = 1227775554L

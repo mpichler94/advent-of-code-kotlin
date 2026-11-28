@@ -1,8 +1,8 @@
 package at.mpichler.aoc.lib
 
 /**
- * Implements the main entry point for the solution of a Day. The provided
- * solution(s) will be executed directly when the [Day] is created.
+ * Implements the main entry point for the solution of a Day. The provided solution(s) will be executed directly when
+ * the [Day] is created.
  *
  * Example use case:
  * ```
@@ -11,11 +11,11 @@ package at.mpichler.aoc.lib
  * ```
  *
  * Where part
+ *
  * @property year Year that is solved, should be >= 2015
  * @property day Day that is solved, should be 1 <= day <= 25
  * @property partA Implementation of the solution for the first part of the puzzle
- * @property partB Optional implementation of the solution for the second part
- * of the puzzle
+ * @property partB Optional implementation of the solution for the second part of the puzzle
  */
 class Day(
     private val year: Int,

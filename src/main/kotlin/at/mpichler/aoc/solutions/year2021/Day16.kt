@@ -8,8 +8,7 @@ open class Part16A : PartSolution() {
     lateinit var packet: Packet
 
     override fun parseInput(text: String) {
-        val binData = text.map { it.digitToInt(16).toString(2) }
-            .joinToString(separator = "") { it.padStart(4, '0') }
+        val binData = text.map { it.digitToInt(16).toString(2) }.joinToString(separator = "") { it.padStart(4, '0') }
         packet = Packet(binData)
     }
 
@@ -98,9 +97,10 @@ open class Part16A : PartSolution() {
         val type: Int,
         val length: Int,
         val literal: Long = 0,
-        val subPackets: List<Packet> = listOf()
+        val subPackets: List<Packet> = listOf(),
     ) {
-        val versionSum: Int get() = version + subPackets.sumOf { it.versionSum }
+        val versionSum: Int
+            get() = version + subPackets.sumOf { it.versionSum }
 
         val value: Long
             get() {

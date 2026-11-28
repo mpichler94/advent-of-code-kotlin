@@ -5,6 +5,7 @@ import at.mpichler.aoc.lib.PartSolution
 
 open class Part3A : PartSolution() {
     lateinit var lines: List<String>
+
     override fun parseInput(text: String) {
         lines = text.trimEnd().split("\n")
     }
@@ -24,13 +25,14 @@ open class Part3A : PartSolution() {
         var mostCommon = ""
         for (i in oneBits.indices) {
             val zeroBits = num - oneBits[i]
-            mostCommon += if (oneBits[i] > zeroBits) {
-                '1'
-            } else if (oneBits[i] < zeroBits) {
-                '0'
-            } else {
-                '1'
-            }
+            mostCommon +=
+                if (oneBits[i] > zeroBits) {
+                    '1'
+                } else if (oneBits[i] < zeroBits) {
+                    '0'
+                } else {
+                    '1'
+                }
         }
 
         return mostCommon

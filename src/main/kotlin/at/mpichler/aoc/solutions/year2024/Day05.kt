@@ -9,10 +9,11 @@ open class Part5A : PartSolution() {
 
     override fun parseInput(text: String) {
         val parts = text.trim().split("\n\n")
-        instructions = parts.first().lines().map {
-            val parts = it.split('|')
-            parts.first().toInt() to parts.last().toInt()
-        }
+        instructions =
+            parts.first().lines().map {
+                val parts = it.split('|')
+                parts.first().toInt() to parts.last().toInt()
+            }
         updates = parts.last().lines().map { it.split(',').map(String::toInt) }
     }
 
@@ -22,7 +23,8 @@ open class Part5A : PartSolution() {
         updates
             .filter { update ->
                 update.indices.all { checkRule(it, update) }
-            }.sumOf { it[it.size / 2] }
+            }
+            .sumOf { it[it.size / 2] }
 
     internal fun checkRule(index: Int, update: List<Int>): Boolean {
         val number = update[index]

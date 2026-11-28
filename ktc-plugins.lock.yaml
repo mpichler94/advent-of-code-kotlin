@@ -1,0 +1,119 @@
+schemaVersion: 1
+plugins:
+  'heapy-detekt':
+    repository: 'Heapy/detekt-config'
+    declarationSha256: '3535b7c26282fab9f68e043181ba3418213402c440901d16d80c1440ce1c022d'
+    commit: 'c341d35ea98f595d1e3dfe1f2bea90ba859a5646'
+    sourcePath: 'plugins/heapy-detekt'
+    destination: 'plugins/heapy-detekt'
+    mode: 'vendored'
+    pluginId: 'heapy-detekt'
+    treeSha256: '8e61cf515b33d9e5454f299a524a9369ec15ef84f2004ff98bc4a63e1efcc443'
+    producer:
+      path: ktc-plugin.yaml
+      sha256: '6d89228b93ec42e4aae9cded180aa0ed6cbdef51670906bc559ce173f903745d'
+      plugin: 'detekt'
+    files:
+      '.ktc-licenses/LICENSE':
+        sha256: 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+        executable: false
+      'module.yaml':
+        sha256: 'cf9802378a2ab78759ee860b62e0fab76bfc49d5876359f69b83a82c972e59de'
+        executable: false
+      'plugin.yaml':
+        sha256: '2a3c7e0fb38fbb0c86210ae2ac3f7d9da5967e1a764d801c5ac17b20e7d68432'
+        executable: false
+      'src/HeapyDetektSettings.kt':
+        sha256: 'dad6f20b2d7bf62485eaa5334bb8c29707a40f6ada55af8f8e4b31743fd662a8'
+        executable: false
+      'src/runDetekt.kt':
+        sha256: 'a61af00b834f8ba5182809ad8f639f86fe116e55bb28a02e6dabed0956198556'
+        executable: false
+  'kover':
+    repository: 'Heapy/ktc-kover'
+    declarationSha256: '2b8fbf927603d09c203ef1501d57052ad311a3ac295ed4b00e420d0957d67a71'
+    commit: '39305c2b699f6980776dd2dbc554e4b2648d170a'
+    sourcePath: 'plugins/kover'
+    destination: 'plugins/kover'
+    mode: 'vendored'
+    pluginId: 'kover'
+    treeSha256: 'af7d26d4915d0ffb66e549640d40e9317be6121c14fb84846dd86a5459c93345'
+    producer:
+      path: ktc-plugin.yaml
+      sha256: 'a37925fda206e4af2ee20a460c2b5b0609b700058cac443ff0f0afbca34c5b4a'
+      plugin: 'kover'
+    files:
+      '.ktc-licenses/LICENSE':
+        sha256: 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+        executable: false
+      'coverage.main.kts':
+        sha256: '05cd117f217c4a301da30191a7d261d9cbcd046ca09672ffde090ecdc4d3d57e'
+        executable: false
+      'module.yaml':
+        sha256: '8251f30b479c355af748ecbbf824c24c4eb9abb463417bbeb36bdc252c181a4d'
+        executable: false
+      'plugin.yaml':
+        sha256: '7ab901f1e43987223b441322075217f79d3640c6cf85145fd39270496a946517'
+        executable: false
+      'src/CoverageSession.kt':
+        sha256: 'c6147f62722e929409aed419d76491a7ff6e97ce0c1c8c3ade20105a5e4b8ff3'
+        executable: false
+      'src/Kover.kt':
+        sha256: '991b33de05a4c3ef7ff8c56d2a242de8982b962aa2197d87e4103d6ed2e6dc7d'
+        executable: false
+      'src/KoverSettings.kt':
+        sha256: 'f39754f867b333b1638b6cc35e0a4b3f5a15eb4a25b2ae0013f969fc582934cf'
+        executable: false
+      'src/ProcessOutput.kt':
+        sha256: '6580d8a1b80af2706059862c17f8a7fd73ab8c54242ab5eb26cdaf8a7559d75d'
+        executable: false
+      'test/CoverageSessionTest.kt':
+        sha256: 'fa494373ae372ee1bc014e04032cac43272fefa6a0ce9b7e397925bda1b9b0f3'
+        executable: false
+      'test/KoverTest.kt':
+        sha256: '4d14dbad71114861f6c973f5b2217ec248961dbe8ed9ea6b21ea5939c0044bd1'
+        executable: false
+      'test/KoverVersionTest.kt':
+        sha256: 'bc19991f036dae9909141b679fdad4b6529593c882e3a284a294d33b3364c699'
+        executable: false
+      'test/ProcessesTest.kt':
+        sha256: '85ac6e0ef01452104e776bb4fb69d53435969849b4484290eed00317a43bad0e'
+        executable: false
+  'ktfmt':
+    repository: 'Heapy/ktc-ktfmt'
+    declarationSha256: '641595cb9a2a73089d8a74cdccf00598866b9799fe1f130a1863bed9e718e7db'
+    commit: 'e8bb2c4f4093aa4287923dadf3ec5977fc729cb7'
+    sourcePath: 'plugins/ktfmt'
+    destination: 'plugins/ktfmt'
+    mode: 'vendored'
+    pluginId: 'ktfmt'
+    treeSha256: 'f343861bca1ed043bd42c769a84edb369375e0b8fb2534d5d9726f978bc3e961'
+    producer:
+      path: ktc-plugin.yaml
+      sha256: '54ce5eb5a3d5212959714302a7c301050cc5ed472bb617463d596ae5ac70bdd3'
+      plugin: 'ktfmt'
+    files:
+      '.ktc-licenses/LICENSE':
+        sha256: 'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
+        executable: false
+      'module.yaml':
+        sha256: '59445e06f349b527aca3a49397a4242df79a96b85dc2656c083f4a135e4b19d9'
+        executable: false
+      'plugin.yaml':
+        sha256: '4885031bbd87cc0427c517458e8a51c1c13672110785a323e6c291c494f788e5'
+        executable: false
+      'src/Ktfmt.kt':
+        sha256: '4e21defe65b5e5ad621be5940209e1222012298f034bfcca506b0b2f8c351057'
+        executable: false
+      'src/Sources.kt':
+        sha256: '1899e94db073fa0d6fd9dec9541f5ae63dfe661f19511feee549396885e4b469'
+        executable: false
+      'src/Worker.kt':
+        sha256: '529bd9c566ddfb0e335c2514f786c54c16fac090a5ea4b876142bcaeb177e160'
+        executable: false
+      'test/FormattingTest.kt':
+        sha256: '9e52d54b7e8b36f5dfa8dd1032284786fb3f1a9f75037285b06c9951ed2f31db'
+        executable: false
+      'test/SourcesTest.kt':
+        sha256: '096e3637fb7ab1fa8aff2be76fa7e301007cf25b60d0b1dc562b8579bfdb7939'
+        executable: false

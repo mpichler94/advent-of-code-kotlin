@@ -10,15 +10,17 @@ open class Part5A : PartSolution() {
     override fun parseInput(text: String) {
         val (rawRanges, ids) = text.split("\n\n")
 
-        val ranges = rawRanges
-            .lines()
-            .map {
-                val (start, end) = it.split('-').map { it.toLong() }
-                LongRange(start, end)
-            }.toMutableList()
+        val ranges =
+            rawRanges
+                .lines()
+                .map {
+                    val (start, end) = it.split('-').map { it.toLong() }
+                    LongRange(start, end)
+                }
+                .toMutableList()
 
         var i = 0
-        outer@while (i < ranges.size) {
+        outer@ while (i < ranges.size) {
             var j = i + 1
             while (j < ranges.size) {
                 if (ranges[i].first <= ranges[j].first && ranges[i].last >= ranges[j].first) {

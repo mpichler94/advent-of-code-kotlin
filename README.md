@@ -29,6 +29,19 @@ Build the project from the repository root with:
 ./kotlin build
 ```
 
+Formatting is done with `ktfmt`.
+
+To check the formatting of the files run:
+```shell
+./kotlin check
+```
+
+To reformat you can use 
+```shell
+./kotlin do ktfmtFormat
+```
+
+
 The existing test executes a puzzle solution and may access Advent of Code using the configured session token.
 
 The library is not yet available on Maven, so you need to check out or download 

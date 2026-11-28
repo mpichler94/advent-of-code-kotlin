@@ -53,8 +53,7 @@ data class Vector2i(
         moves
             .map { it + this }
             .filter {
-                it.x >= limits.first.x && it.x <= limits.second.x && it.y >= limits.first.y &&
-                    it.y <= limits.second.y
+                it.x >= limits.first.x && it.x <= limits.second.x && it.y >= limits.first.y && it.y <= limits.second.y
             }
 }
 
@@ -74,7 +73,11 @@ data class Vector3i(
     operator fun minus(other: Int) = Vector3i(x - other, y - other, z - other)
 }
 
-enum class Order { L1, L2, Linf, }
+enum class Order {
+    L1,
+    L2,
+    Linf,
+}
 
 fun min(first: Vector2i, second: Vector2i): Vector2i =
     Vector2i(

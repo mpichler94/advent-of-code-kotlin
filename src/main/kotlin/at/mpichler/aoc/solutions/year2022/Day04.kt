@@ -6,6 +6,7 @@ import java.lang.RuntimeException
 
 open class Part4A : PartSolution() {
     lateinit var pairs: List<String>
+
     override fun parseInput(text: String) {
         pairs = text.trim().split("\n")
     }
@@ -19,16 +20,12 @@ open class Part4A : PartSolution() {
     }
 
     internal data class Sections(val section1: Set<Int>, val section2: Set<Int>) {
-        /**
-         * Get if [section1] is a subset of [section2] or [section2] is a subset of [section1]
-         */
+        /** Get if [section1] is a subset of [section2] or [section2] is a subset of [section1] */
         fun isSubset(): Boolean {
             return section1.containsAll(section2) || section2.containsAll(section1)
         }
 
-        /**
-         * Get if the sections do overlap
-         */
+        /** Get if the sections do overlap */
         fun doOverlap(): Boolean {
             return section1.intersect(section2).isNotEmpty()
         }

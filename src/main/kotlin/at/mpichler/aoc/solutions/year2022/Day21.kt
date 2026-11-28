@@ -75,7 +75,7 @@ class Part21B : Part21A() {
         return newMonkeys["humn"]!!.getResult(newMonkeys)
     }
 
-    private fun reorder(monkey:Monkey, target: String): String {
+    private fun reorder(monkey: Monkey, target: String): String {
         val left = monkey.inputs[0]
         val right = monkey.inputs[1]
         val op = monkey.operation

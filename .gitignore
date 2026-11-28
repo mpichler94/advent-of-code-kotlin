@@ -9,3 +9,5 @@
 *.class
 *.log
 *.jar
+# ktc-plugins managed entries
+/.ktc-plugins/

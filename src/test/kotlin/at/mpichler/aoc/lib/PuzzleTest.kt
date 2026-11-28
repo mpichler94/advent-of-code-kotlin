@@ -1,34 +1,40 @@
 package at.mpichler.aoc.lib
 
+import at.mpichler.aoc.solutions.year2021.Part1A
+import at.mpichler.aoc.solutions.year2021.Part1B
 import kotlin.test.Test
-
+import kotlin.test.assertEquals
 
 class PuzzleTest {
-
-
     @Test
-    fun testExecution() {
-        val impl = PartA()
-
-        impl.doPart()
+    fun testPartAWithExampleInput() {
+        val solution = Part1A()
+        solution.parseInput(exampleInput)
+        assertEquals(7, solution.compute())
     }
 
+    @Test
+    fun testPartBWithExampleInput() {
+        val solution = Part1B()
+        solution.parseInput(exampleInput)
+        solution.config()
+        assertEquals(5, solution.compute())
+    }
 
-    class Data (val text: String)
-
-    class PartA : Puzzle<Data>(2021, 1, Part.A) {
-        override fun parseInput(text: String): Data {
-            return Data(text.trim())
-        }
-
-        override fun getExampleAnswer(): String {
-            return "7"
-        }
-
-        override fun compute(data: Data): String {
-
-            return "1195"
-        }
-
+    private companion object {
+        val exampleInput =
+            """
+            199
+            200
+            208
+            210
+            200
+            207
+            240
+            269
+            260
+            263
+            """
+                .trimIndent()
     }
 }

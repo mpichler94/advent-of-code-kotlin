@@ -72,15 +72,16 @@ open class Part9A : PartSolution() {
 
     override fun getExampleInput(): String? {
         return """
-            R 4
-            U 4
-            L 3
-            D 1
-            R 4
-            D 1
-            L 5
-            R 2
-        """.trimIndent()
+        R 4
+        U 4
+        L 3
+        D 1
+        R 4
+        D 1
+        L 5
+        R 2
+        """
+            .trimIndent()
     }
 
     private data class Command(val direction: Direction, val count: Int)

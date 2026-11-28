@@ -4,6 +4,8 @@ import at.mpichler.aoc.lib.Day
 import at.mpichler.aoc.lib.PartSolution
 import at.mpichler.aoc.lib.Vector2i
 import at.mpichler.aoc.lib.product
+import kotlin.math.max
+import kotlin.math.min
 import org.jetbrains.kotlinx.multik.api.d2arrayIndices
 import org.jetbrains.kotlinx.multik.api.mk
 import org.jetbrains.kotlinx.multik.ndarray.data.D2Array
@@ -11,8 +13,6 @@ import org.jetbrains.kotlinx.multik.ndarray.data.get
 import org.jetbrains.kotlinx.multik.ndarray.data.set
 import org.jetbrains.kotlinx.multik.ndarray.operations.map
 import org.jetbrains.kotlinx.multik.ndarray.operations.plusAssign
-import kotlin.math.max
-import kotlin.math.min
 
 open class Part11A : PartSolution() {
     private lateinit var energyLevels: D2Array<Int>

@@ -27,4 +27,3 @@ fun <T> List<T>.combinations(): List<Pair<T, T>> = buildList {
         }
     }
 }
-

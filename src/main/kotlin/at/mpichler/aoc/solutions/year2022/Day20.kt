@@ -80,7 +80,6 @@ open class Part20A : PartSolution() {
     override fun getExampleAnswer(): Int {
         return 3
     }
-
 }
 
 class Part20B : Part20A() {

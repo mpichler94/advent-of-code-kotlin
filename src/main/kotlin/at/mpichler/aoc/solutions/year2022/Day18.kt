@@ -71,9 +71,15 @@ class Part18B : Part18A() {
         while (todo.isNotEmpty()) {
             val cube = todo.removeFirst()
 
-            if (cube in exterior || cube in cubes
-                || cube.x < minBound.x || cube.y < minBound.y || cube.z < minBound.z
-                || cube.x > maxBound.x || cube.y > maxBound.y || cube.z > maxBound.z
+            if (
+                cube in exterior ||
+                    cube in cubes ||
+                    cube.x < minBound.x ||
+                    cube.y < minBound.y ||
+                    cube.z < minBound.z ||
+                    cube.x > maxBound.x ||
+                    cube.y > maxBound.y ||
+                    cube.z > maxBound.z
             ) {
                 continue
             }

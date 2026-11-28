@@ -1,0 +1,5 @@
+modules: ['plugins/ktfmt', 'plugins/heapy-detekt', 'plugins/kover']
+plugins:
+  - '//plugins/ktfmt'
+  - '//plugins/heapy-detekt'
+  - '//plugins/kover'

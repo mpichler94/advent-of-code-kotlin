@@ -55,10 +55,7 @@ class Part9B : Part9A() {
     }
 
     private fun nextEdges(pos: Vector2i, traversal: BreadthFirst<Vector2i>): Iterable<Vector2i> {
-        return heights.neighborPositions(pos)
-            .filter { heights[it] < 9 }
-            .filter { heights[pos] < heights[it] }
-            .toList()
+        return heights.neighborPositions(pos).filter { heights[it] < 9 }.filter { heights[pos] < heights[it] }.toList()
     }
 
     override fun getExampleAnswer(): Int {

@@ -2,11 +2,11 @@ package at.mpichler.aoc.solutions.year2022
 
 import at.mpichler.aoc.lib.Day
 import at.mpichler.aoc.lib.PartSolution
+import kotlin.math.max
 import org.jetbrains.kotlinx.multik.api.mk
 import org.jetbrains.kotlinx.multik.api.zeros
 import org.jetbrains.kotlinx.multik.ndarray.data.*
 import org.jetbrains.kotlinx.multik.ndarray.operations.any
-import kotlin.math.max
 
 open class Part8A : PartSolution() {
     internal lateinit var wood: Wood
@@ -49,7 +49,6 @@ open class Part8A : PartSolution() {
 
         private fun getCol(x: Int, start: Int = 0, end: Int = getHeight()): MultiArray<Int, D1> {
             return trees[start..<end, x]
-
         }
 
         fun isVisible(x: Int, y: Int): Boolean {

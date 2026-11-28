@@ -9,7 +9,6 @@ open class Part16A : PartSolution() {
     protected var maxFlow: Int = 0
     protected lateinit var closedValves: Set<String>
 
-
     override fun parseInput(text: String) {
         val valves = mutableMapOf<String, Valve>()
         val connectionNames = mutableMapOf<String, List<String>>()
@@ -92,11 +91,18 @@ class Part16B : Part16A() {
     private fun nextEdgesB(node: NodeB, traversal: ShortestPaths<NodeB>): Sequence<Pair<NodeB, Int>> {
         val (pos1, pos2, closed, flow) = node
         return sequence {
-            nextEdges(Node(pos1, closed, flow)).forEach { (s1, weight1) -> nextEdges(Node(pos2, closed, flow)).forEach { (s2, _) ->
-                if (s1 != s2 || s1.closed == closed) {
-                    yield(Pair(NodeB(s1.name, s2.name, s1.closed.intersect(s2.closed), s1.flow + s2.flow - flow), weight1))
+            nextEdges(Node(pos1, closed, flow)).forEach { (s1, weight1) ->
+                nextEdges(Node(pos2, closed, flow)).forEach { (s2, _) ->
+                    if (s1 != s2 || s1.closed == closed) {
+                        yield(
+                            Pair(
+                                NodeB(s1.name, s2.name, s1.closed.intersect(s2.closed), s1.flow + s2.flow - flow),
+                                weight1,
+                            ),
+                        )
+                    }
                 }
-            } }
+            }
         }
     }
 

@@ -6,7 +6,6 @@ import org.jetbrains.kotlinx.multik.api.zeros
 import org.jetbrains.kotlinx.multik.ndarray.data.D2Array
 import org.jetbrains.kotlinx.multik.ndarray.data.set
 
-
 open class Part12A : PartSolution() {
     private lateinit var grid: D2Array<Int>
     internal open val startChar = 'S'
@@ -69,7 +68,6 @@ class Part12B : Part12A() {
         return 29
     }
 }
-
 
 fun main() {
     Day(2022, 12, Part12A(), Part12B())

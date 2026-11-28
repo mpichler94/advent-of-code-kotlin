@@ -15,9 +15,7 @@ open class Part5A : PartSolution() {
     lateinit var lines: List<Line>
 
     override fun parseInput(text: String) {
-        lines = text.split("\n")
-            .map { getPoints(it) }
-            .map { Line(it.first, it.second) }
+        lines = text.split("\n").map { getPoints(it) }.map { Line(it.first, it.second) }
     }
 
     private fun getPoints(line: String): Pair<Vector2i, Vector2i> {
@@ -37,8 +35,7 @@ open class Part5A : PartSolution() {
     }
 
     fun getFieldSize(): Pair<Int, Int> {
-        val max = lines.flatMap { listOf(it.from, it.to) }
-            .reduce { acc, it -> max(acc, it) }
+        val max = lines.flatMap { listOf(it.from, it.to) }.reduce { acc, it -> max(acc, it) }
         return Pair(max.x + 1, max.y + 1)
     }
 
@@ -47,7 +44,8 @@ open class Part5A : PartSolution() {
     }
 
     data class Line(val from: Vector2i, val to: Vector2i) {
-        val isHV get() = from.x == to.x || from.y == to.y
+        val isHV
+            get() = from.x == to.x || from.y == to.y
 
         fun paint(diagram: D2Array<Int>) {
             val direction = (to - from).sign()

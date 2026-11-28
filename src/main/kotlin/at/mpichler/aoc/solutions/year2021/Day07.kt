@@ -2,6 +2,7 @@ package at.mpichler.aoc.solutions.year2021
 
 import at.mpichler.aoc.lib.Day
 import at.mpichler.aoc.lib.PartSolution
+import kotlin.math.absoluteValue
 import org.jetbrains.kotlinx.multik.api.d1array
 import org.jetbrains.kotlinx.multik.api.mk
 import org.jetbrains.kotlinx.multik.api.ndarray
@@ -10,7 +11,6 @@ import org.jetbrains.kotlinx.multik.ndarray.operations.map
 import org.jetbrains.kotlinx.multik.ndarray.operations.max
 import org.jetbrains.kotlinx.multik.ndarray.operations.min
 import org.jetbrains.kotlinx.multik.ndarray.operations.sum
-import kotlin.math.absoluteValue
 
 open class Part7A : PartSolution() {
     lateinit var crabs: D1Array<Int>

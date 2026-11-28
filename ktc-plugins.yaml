@@ -1,0 +1,17 @@
+schemaVersion: 1
+plugins:
+  'ktfmt':
+    repository: 'Heapy/ktc-ktfmt'
+    ref:
+      branch: 'main'
+    mode: vendored
+  'heapy-detekt':
+    repository: 'Heapy/detekt-config'
+    ref:
+      branch: 'main'
+    mode: vendored
+  'kover':
+    repository: 'Heapy/ktc-kover'
+    ref:
+      branch: 'main'
+    mode: vendored

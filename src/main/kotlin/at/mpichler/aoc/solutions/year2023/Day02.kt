@@ -17,17 +17,26 @@ open class Part2A : PartSolution() {
     }
 
     internal data class Game(val id: Int, val rounds: List<Round>) {
-        val valid get() = rounds.all { it.valid }
+        val valid
+            get() = rounds.all { it.valid }
 
-        private val minRed get() = rounds.maxOf { it.red }
-        private val minGreen get() = rounds.maxOf { it.green }
-        private val minBlue get() = rounds.maxOf { it.blue }
+        private val minRed
+            get() = rounds.maxOf { it.red }
 
-        val power get() = minRed * minGreen * minBlue
+        private val minGreen
+            get() = rounds.maxOf { it.green }
+
+        private val minBlue
+            get() = rounds.maxOf { it.blue }
+
+        val power
+            get() = minRed * minGreen * minBlue
     }
 
     internal data class Round(val red: Int, val green: Int, val blue: Int) {
-        val sum get() = red + green + blue
+        val sum
+            get() = red + green + blue
+
         val valid = !(sum > 39 || red > 12 || green > 13 || blue > 14)
     }
 

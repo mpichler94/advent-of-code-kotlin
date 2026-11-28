@@ -7,11 +7,7 @@ open class Part7A : PartSolution() {
     internal lateinit var manifold: MutableList<MutableList<String>>
 
     override fun parseInput(text: String) {
-        manifold = text
-            .trim()
-            .lines()
-            .map { row -> row.map { it.toString() }.toMutableList() }
-            .toMutableList()
+        manifold = text.trim().lines().map { row -> row.map { it.toString() }.toMutableList() }.toMutableList()
     }
 
     override fun getExampleAnswer() = 21
@@ -25,12 +21,13 @@ open class Part7A : PartSolution() {
                 when (char) {
                     "S" -> beams[i] = true
 
-                    "^" -> if (beams[i]) {
-                        splits += 1
-                        beams[i - 1] = true
-                        beams[i + 1] = true
-                        beams[i] = false
-                    }
+                    "^" ->
+                        if (beams[i]) {
+                            splits += 1
+                            beams[i - 1] = true
+                            beams[i + 1] = true
+                            beams[i] = false
+                        }
                 }
             }
         }

@@ -12,11 +12,12 @@ open class Part11A : PartSolution() {
         monkeys = mutableListOf()
         for (i in lines.indices step 7) {
             val items = lines[i + 1].substring(18).split(", ").map { it.toLong() }.toMutableList()
-            val op = if (lines[i + 2].substring(23, 24) == Monkey.Operation.ADD.value) {
-                Monkey.Operation.ADD
-            } else {
-                Monkey.Operation.MUL
-            }
+            val op =
+                if (lines[i + 2].substring(23, 24) == Monkey.Operation.ADD.value) {
+                    Monkey.Operation.ADD
+                } else {
+                    Monkey.Operation.MUL
+                }
             val operand = lines[i + 2].substring(25).toIntOrNull() ?: 0
             val divisor = lines[i + 3].substring(21).toLong()
             val trueNum = lines[i + 4].substring(29).toInt()
@@ -46,7 +47,7 @@ open class Part11A : PartSolution() {
         private val divisor: Long,
         val trueNum: Int,
         val falseNum: Int,
-        var relief: Boolean = true
+        var relief: Boolean = true,
     ) {
         private var fac = 0L
         internal var count = 0L

@@ -1,0 +1,12 @@
+product: jvm/amper-plugin
+
+pluginInfo:
+  id: ktfmt
+  settingsClass: io.heapy.ktc.plugins.ktfmt.KtfmtSettings
+
+dependencies:
+  - org.jetbrains.kotlinx:ktfmt:0.65
+
+settings:
+  jvm:
+    release: 17

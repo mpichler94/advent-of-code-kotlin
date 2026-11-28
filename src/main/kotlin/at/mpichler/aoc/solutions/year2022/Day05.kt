@@ -3,7 +3,6 @@ package at.mpichler.aoc.solutions.year2022
 import at.mpichler.aoc.lib.Day
 import at.mpichler.aoc.lib.PartSolution
 
-
 open class Part5A : PartSolution() {
     protected lateinit var commands: List<Command>
     internal lateinit var towers: List<MutableList<Char>>
@@ -50,7 +49,6 @@ open class Part5A : PartSolution() {
     override fun getExampleAnswer(): String {
         return "CMZ"
     }
-
 
     protected data class Command(val count: Int, val src: Int, val dst: Int) {
         fun execute(towers: List<MutableList<Char>>, moveMultipleAtOnce: Boolean = false) {

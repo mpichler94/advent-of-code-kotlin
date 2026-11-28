@@ -58,14 +58,17 @@ class Part3B : Part3A() {
     override fun getExampleAnswer() = 467835
 
     override fun compute(): Int {
-        return symbols.filter { it.value == '*' }.map {
-            val products = numbers.filter { num -> num.isAdjacent(it) }.map { it.value }
-            return@map if (products.size == 2) {
-                products.fold(1) { acc, i -> acc * i }
-            } else {
-                0
+        return symbols
+            .filter { it.value == '*' }
+            .map {
+                val products = numbers.filter { num -> num.isAdjacent(it) }.map { it.value }
+                return@map if (products.size == 2) {
+                    products.fold(1) { acc, i -> acc * i }
+                } else {
+                    0
+                }
             }
-        }.sum()
+            .sum()
     }
 }
 

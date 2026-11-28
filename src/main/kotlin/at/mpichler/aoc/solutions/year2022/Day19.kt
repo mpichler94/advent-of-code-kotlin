@@ -13,7 +13,9 @@ open class Part19A : PartSolution() {
 
         val blueprints = mutableListOf<Blueprint>()
         val pattern =
-            Regex("Blueprint (\\d+): Each ore robot costs (\\d+) ore\\. Each clay robot costs (\\d+) ore\\. Each obsidian robot costs (\\d+) ore and (\\d+) clay\\. Each geode robot costs (\\d+) ore and (\\d+) obsidian\\.")
+            Regex(
+                "Blueprint (\\d+): Each ore robot costs (\\d+) ore\\. Each clay robot costs (\\d+) ore\\. Each obsidian robot costs (\\d+) ore and (\\d+) clay\\. Each geode robot costs (\\d+) ore and (\\d+) obsidian\\.",
+            )
         for (line in lines) {
             val result = pattern.find(line)!!
 
@@ -25,12 +27,13 @@ open class Part19A : PartSolution() {
             val geodeRobotOreCost = result.groupValues[6].toInt()
             val geodeRobotObsidianCost = result.groupValues[7].toInt()
 
-            val costs = listOf(
-                Costs(oreRobot),
-                Costs(clayRobot),
-                Costs(obsidianRobotOreCost, obsidianRobotClayCost, 0, 0),
-                Costs(geodeRobotOreCost, 0, geodeRobotObsidianCost)
-            )
+            val costs =
+                listOf(
+                    Costs(oreRobot),
+                    Costs(clayRobot),
+                    Costs(obsidianRobotOreCost, obsidianRobotClayCost, 0, 0),
+                    Costs(geodeRobotOreCost, 0, geodeRobotObsidianCost),
+                )
             blueprints.add(Blueprint(id, costs))
         }
         this.blueprints = blueprints
@@ -51,13 +54,17 @@ open class Part19A : PartSolution() {
 
     override fun getExampleInput(): String? {
         return """
-         Blueprint 1: Each ore robot costs 4 ore. Each clay robot costs 2 ore. Each obsidian robot costs 3 ore and 14 clay. Each geode robot costs 2 ore and 7 obsidian.
-         Blueprint 2: Each ore robot costs 2 ore. Each clay robot costs 3 ore. Each obsidian robot costs 3 ore and 8 clay. Each geode robot costs 3 ore and 12 obsidian.
-        """.trimIndent()
+        Blueprint 1: Each ore robot costs 4 ore. Each clay robot costs 2 ore. Each obsidian robot costs 3 ore and 14 clay. Each geode robot costs 2 ore and 7 obsidian.
+        Blueprint 2: Each ore robot costs 2 ore. Each clay robot costs 3 ore. Each obsidian robot costs 3 ore and 8 clay. Each geode robot costs 3 ore and 12 obsidian.
+        """
+            .trimIndent()
     }
 
     enum class RobotType(val idx: Int) {
-        ORE(0), CLAY(1), OBSIDIAN(2), GEODE(3)
+        ORE(0),
+        CLAY(1),
+        OBSIDIAN(2),
+        GEODE(3),
     }
 
     data class Costs(val ore: Int = 0, val clay: Int = 0, val obsidian: Int = 0, val geode: Int = 0) {
@@ -149,10 +156,15 @@ open class Part19A : PartSolution() {
         }
 
         private fun max(first: Costs, other: Costs): Costs {
-            return Costs(kotlin.math.max(first.ore, other.ore), kotlin.math.max(first.clay, other.clay), kotlin.math.max(first.obsidian, other.obsidian), kotlin.math.max(first.geode, other.geode))
+            return Costs(
+                kotlin.math.max(first.ore, other.ore),
+                kotlin.math.max(first.clay, other.clay),
+                kotlin.math.max(first.obsidian, other.obsidian),
+                kotlin.math.max(first.geode, other.geode),
+            )
         }
 
-        operator fun <T>List<T>.get(type: RobotType): T {
+        operator fun <T> List<T>.get(type: RobotType): T {
             return get(type.idx)
         }
     }

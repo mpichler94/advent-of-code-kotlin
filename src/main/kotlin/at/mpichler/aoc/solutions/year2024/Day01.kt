@@ -9,13 +9,15 @@ open class Part1A : PartSolution() {
     internal lateinit var right: List<Int>
 
     override fun parseInput(text: String) {
-        val (left, right) = text
-            .trim()
-            .lines()
-            .map {
-                val parts = it.split(' ')
-                parts.first().toInt() to parts.last().toInt()
-            }.unzip()
+        val (left, right) =
+            text
+                .trim()
+                .lines()
+                .map {
+                    val parts = it.split(' ')
+                    parts.first().toInt() to parts.last().toInt()
+                }
+                .unzip()
 
         this.left = left
         this.right = right

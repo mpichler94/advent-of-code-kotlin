@@ -90,9 +90,7 @@ class Part15B : Part15A() {
         throw IllegalStateException("Should not be reached")
     }
 
-    /**
-     * Get border of sensor area, within which no beacon can be
-     */
+    /** Get border of sensor area, within which no beacon can be */
     private fun getSensorBorder(sensor: Sensor): Sequence<Vector2i> {
         val max = 4_000_000
         val beacons = sensors.map { it.beacon }
@@ -102,12 +100,13 @@ class Part15B : Part15A() {
             val bottomY = sensor.pos.y - sensor.distance - 1
 
             for (i in 0..<sensor.distance) {
-                for ((x, y) in listOf(
-                    Vector2i(sensor.pos.x + i, topY - i),
-                    Vector2i(sensor.pos.x - i, topY - i),
-                    Vector2i(sensor.pos.x + i, bottomY + i),
-                    Vector2i(sensor.pos.x - i, bottomY + i)
-                )) {
+                for ((x, y) in
+                    listOf(
+                        Vector2i(sensor.pos.x + i, topY - i),
+                        Vector2i(sensor.pos.x - i, topY - i),
+                        Vector2i(sensor.pos.x + i, bottomY + i),
+                        Vector2i(sensor.pos.x - i, bottomY + i),
+                    )) {
                     if (x < 0 || y < 0 || x > max || y > max || Vector2i(x, y) in beacons) {
                         continue
                     }

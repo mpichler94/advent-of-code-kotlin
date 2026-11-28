@@ -10,10 +10,11 @@ open class Part8A : PartSolution() {
     internal lateinit var pairs: List<Pair<Vector3i, Vector3i>>
 
     override fun parseInput(text: String) {
-        boxes = text.trim().lines().map {
-            val parts = it.split(",")
-            Vector3i(parts[0].trim().toInt(), parts[1].trim().toInt(), parts[2].trim().toInt())
-        }
+        boxes =
+            text.trim().lines().map {
+                val parts = it.split(",")
+                Vector3i(parts[0].trim().toInt(), parts[1].trim().toInt(), parts[2].trim().toInt())
+            }
     }
 
     override fun config() {

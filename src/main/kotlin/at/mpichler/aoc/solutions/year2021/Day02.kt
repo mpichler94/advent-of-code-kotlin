@@ -29,7 +29,12 @@ open class Part2A : PartSolution() {
         return 150
     }
 
-    enum class Direction { FORWARD, DOWN, UP }
+    enum class Direction {
+        FORWARD,
+        DOWN,
+        UP,
+    }
+
     data class Command(val direction: Direction, val count: Int)
 
     private fun Command(line: String): Command {

@@ -1,0 +1,6 @@
+product: jvm/amper-plugin
+
+description: Runs detekt with the shared Heapy configuration as a check
+
+pluginInfo:
+  settingsClass: io.heapy.detekt.plugin.HeapyDetektSettings

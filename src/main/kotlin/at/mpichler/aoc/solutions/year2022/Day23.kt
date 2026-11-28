@@ -94,11 +94,12 @@ open class Part23A : PartSolution() {
                 }
             }
 
-            consideredMove = if (availableMoves.size in 1..<moves.size) {
-                availableMoves.removeFirst()
-            } else {
-                null
-            }
+            consideredMove =
+                if (availableMoves.size in 1..<moves.size) {
+                    availableMoves.removeFirst()
+                } else {
+                    null
+                }
         }
 
         fun move(elves: MutableMap<Vector2i, Elf>): Boolean {

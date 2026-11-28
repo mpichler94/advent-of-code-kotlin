@@ -2,14 +2,11 @@ package at.mpichler.aoc.lib
 
 import java.util.PriorityQueue
 
-
 /**
- * Traversal through a graph.
- * To perform a traversal, set the start node(s) and call [goTo] to start the
- * traversal. After that the path and depth can be queried.
+ * Traversal through a graph. To perform a traversal, set the start node(s) and call [goTo] to start the traversal.
+ * After that the path and depth can be queried.
  *
- * The traversal algorithm is implemented by the subclass implementing this
- * class.
+ * The traversal algorithm is implemented by the subclass implementing this class.
  *
  * @param T Type of the nodes
  */
@@ -18,10 +15,12 @@ abstract class Traversal<T> : Iterable<T> {
     private var end: T? = null
     protected var cameFrom = mutableMapOf<T, T?>()
         private set
+
     protected var finished = false
     protected var currentNode: T? = null
     val depth
         get() = getPaths().minOf { it.size } - 1
+
     val visited
         get() = cameFrom.keys
 
@@ -52,7 +51,9 @@ abstract class Traversal<T> : Iterable<T> {
     }
 
     abstract fun init(starts: List<T>)
+
     abstract fun traverse(end: T): Map<T, T?>
+
     abstract fun advance(): T
 
     private fun getPath(): List<T> {
@@ -93,7 +94,6 @@ abstract class Traversal<T> : Iterable<T> {
         override fun next(): T {
             return traversal.advance()
         }
-
     }
 }
 
@@ -155,11 +155,13 @@ class BreadthFirst<T>(private val nextEdges: (node: T, traversal: BreadthFirst<T
 }
 
 /**
- * Search for the shortest path in a graph. The class uses the Dijkstra algorithm
- * to consider the moving costs for each step.
+ * Search for the shortest path in a graph. The class uses the Dijkstra algorithm to consider the moving costs for each
+ * step.
+ *
  * @property nextEdges function returning the next nodes with their weights
  */
-class ShortestPaths<T>(val nextEdges: (node: T, traversal: ShortestPaths<T>) -> Sequence<Pair<T, Int>>) : Traversal<T>() {
+class ShortestPaths<T>(val nextEdges: (node: T, traversal: ShortestPaths<T>) -> Sequence<Pair<T, Int>>) :
+    Traversal<T>() {
     private lateinit var todo: PriorityQueue<Pair<T, Int>>
     private lateinit var costSoFar: MutableMap<T, Int>
     val distance
@@ -215,17 +217,16 @@ class ShortestPaths<T>(val nextEdges: (node: T, traversal: ShortestPaths<T>) -> 
     }
 }
 
-
 /**
- * Search for the shortest path in a graph. The class uses the Dijkstra algorithm
- * to consider the moving costs for each step.
- * @property nextEdges function returning the next nodes with their weights for
- * a given node
- * @property heuristic A heuristic function that estimates the cost of the
- * cheapest path from a given node to the goal and never overestimates the
- * actual needed costs ("admissible heuristic function").
+ * Search for the shortest path in a graph. The class uses the Dijkstra algorithm to consider the moving costs for each
+ * step.
+ *
+ * @property nextEdges function returning the next nodes with their weights for a given node
+ * @property heuristic A heuristic function that estimates the cost of the cheapest path from a given node to the goal
+ *   and never overestimates the actual needed costs ("admissible heuristic function").
  */
-class AStar<T>(val nextEdges: (T, AStar<T>) -> Sequence<Pair<T, Int>>, val heuristic: (node: T) -> Int) : Traversal<T>() {
+class AStar<T>(val nextEdges: (T, AStar<T>) -> Sequence<Pair<T, Int>>, val heuristic: (node: T) -> Int) :
+    Traversal<T>() {
     private lateinit var todo: PriorityQueue<Pair<T, Int>>
     private lateinit var costSoFar: MutableMap<T, Int>
     val distance
@@ -269,7 +270,7 @@ class AStar<T>(val nextEdges: (T, AStar<T>) -> Sequence<Pair<T, Int>>, val heuri
 
         for ((next, nextCost) in nextEdges(current, this)) {
             val newCost = costSoFar[current]!! + nextCost
-            if (next !in costSoFar ||  newCost < costSoFar[next]!!) {
+            if (next !in costSoFar || newCost < costSoFar[next]!!) {
                 costSoFar[next] = newCost
                 val priority = newCost + heuristic(next)
                 todo.add(Pair(next, priority))

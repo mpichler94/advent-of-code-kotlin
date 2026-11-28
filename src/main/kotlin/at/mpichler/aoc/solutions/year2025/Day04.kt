@@ -39,7 +39,8 @@ open class Part4A : PartSolution() {
                 val neighbors = grid.neighbors(Vector2i(pos[1], pos[0]), diagonals = true).filter { it == 1 }.sum()
                 if (remove && neighbors < 4) grid[pos] = 0
                 if (neighbors < 4) 1 else 0
-            }.sum()
+            }
+            .sum()
 }
 
 class Part4B : Part4A() {

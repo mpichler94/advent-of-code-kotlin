@@ -15,6 +15,7 @@ open class Part6A : PartSolution() {
 
     /**
      * Find the start marker
+     *
      * @param message Message containing the markers
      * @param size size of the marker
      * @param index start index for the search

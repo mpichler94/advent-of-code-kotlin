@@ -12,7 +12,20 @@ dependencies:
 settings:
   jvm:
     jdk:
-      version: 17
+      version: 25
     mainClass: at.mpichler.aoc.solutions.year2021.Day01Kt
   kotlin:
-    version: 2.2.21
+    version: 2.4.21
+
+plugins:
+  ktfmt:
+    enabled: true
+    maxWidth: 120
+    removeUnusedImports: true
+    style: kotlinlang
+  heapy-detekt:
+    enabled: true
+  kover:
+    enabled: true
+    minimumLineCoverage: 80
+

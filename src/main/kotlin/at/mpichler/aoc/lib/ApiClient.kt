@@ -1,7 +1,5 @@
 package at.mpichler.aoc.lib
 
-import org.jsoup.Jsoup
-import org.jsoup.nodes.Document
 import java.io.IOException
 import java.net.URI
 import java.net.URLEncoder
@@ -11,11 +9,13 @@ import java.net.http.HttpRequest.BodyPublishers
 import java.net.http.HttpResponse.BodyHandlers
 import java.nio.charset.StandardCharsets
 import java.time.Duration
+import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
 
 /**
- * Handles access to the Advent of Code Website and REST API.
- * The client provides convenience functions to get the puzzle input and submit
- * solutions.
+ * Handles access to the Advent of Code Website and REST API. The client provides convenience functions to get the
+ * puzzle input and submit solutions.
+ *
  * @property session The session token of the user
  * @property year The year for the puzzle
  * @property day The day for the puzzle
@@ -34,12 +34,12 @@ internal class ApiClient(
         private const val BG_GREEN = "${27.toChar()}[42m"
     }
 
-    private val client: HttpClient = HttpClient
-        .newBuilder()
-        .version(HttpClient.Version.HTTP_2)
-        .followRedirects(HttpClient.Redirect.NORMAL)
-        .connectTimeout(Duration.ofSeconds(30))
-        .build()
+    private val client: HttpClient =
+        HttpClient.newBuilder()
+            .version(HttpClient.Version.HTTP_2)
+            .followRedirects(HttpClient.Redirect.NORMAL)
+            .connectTimeout(Duration.ofSeconds(30))
+            .build()
 
     init {
         println("Initialize API client for $year day $day with token $session")
@@ -48,13 +48,13 @@ internal class ApiClient(
     private fun getPuzzlePage(): Document {
         println("Getting puzzle page for $year day $day")
 
-        val request = HttpRequest
-            .newBuilder()
-            .uri(URI.create("https://adventofcode.com/$year/day/$day"))
-            .timeout(Duration.ofMinutes(1))
-            .header("Cookie", "session=$session")
-            .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
-            .build()
+        val request =
+            HttpRequest.newBuilder()
+                .uri(URI.create("https://adventofcode.com/$year/day/$day"))
+                .timeout(Duration.ofMinutes(1))
+                .header("Cookie", "session=$session")
+                .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
+                .build()
 
         val data = client.send(request, BodyHandlers.ofString())
         if (data.statusCode() < 200 || data.statusCode() >= 300) {
@@ -89,13 +89,13 @@ internal class ApiClient(
     fun getInput(): String {
         println("Getting input for $year day $day")
 
-        val request = HttpRequest
-            .newBuilder()
-            .uri(URI.create("https://adventofcode.com/$year/day/$day/input"))
-            .timeout(Duration.ofMinutes(1))
-            .header("Cookie", "session=$session")
-            .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
-            .build()
+        val request =
+            HttpRequest.newBuilder()
+                .uri(URI.create("https://adventofcode.com/$year/day/$day/input"))
+                .timeout(Duration.ofMinutes(1))
+                .header("Cookie", "session=$session")
+                .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
+                .build()
 
         val data = client.send(request, BodyHandlers.ofString())
         if (data.statusCode() < 200 || data.statusCode() >= 300) {
@@ -116,15 +116,15 @@ internal class ApiClient(
         val partNum = if (part == Part.A) 1 else 2
         val body = "answer=" + URLEncoder.encode(answer, StandardCharsets.UTF_8) + "&level=$partNum"
 
-        val request = HttpRequest
-            .newBuilder()
-            .uri(URI.create("https://adventofcode.com/$year/day/$day/answer"))
-            .timeout(Duration.ofMinutes(1))
-            .header("Content-Type", "application/x-www-form-urlencoded")
-            .header("Cookie", "session=$session")
-            .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
-            .POST(BodyPublishers.ofString(body))
-            .build()
+        val request =
+            HttpRequest.newBuilder()
+                .uri(URI.create("https://adventofcode.com/$year/day/$day/answer"))
+                .timeout(Duration.ofMinutes(1))
+                .header("Content-Type", "application/x-www-form-urlencoded")
+                .header("Cookie", "session=$session")
+                .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
+                .POST(BodyPublishers.ofString(body))
+                .build()
 
         val data = client.send(request, BodyHandlers.ofString())
         if (data.statusCode() < 200 || data.statusCode() >= 300) {
@@ -138,8 +138,8 @@ internal class ApiClient(
         if (article.text().contains("That's the right answer")) {
             println("${BG_GREEN}Answer is correct$DEFAULT")
             return Result.OK
-        } else if (article.text().contains("Did you already complete it") ||
-            article.text().contains("finished every puzzle")
+        } else if (
+            article.text().contains("Did you already complete it") || article.text().contains("finished every puzzle")
         ) {
             println("${RED}ERROR$DEFAULT: Already answered")
             return Result.ALREADY_ANSWERED

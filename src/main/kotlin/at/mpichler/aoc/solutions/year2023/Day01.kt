@@ -40,7 +40,8 @@ class Part1B : Part1A() {
         4nineeightseven2
         zoneight234
         7pqrstsixteen
-        """.trimIndent()
+        """
+            .trimIndent()
 
     override fun getExampleAnswer() = 281
 

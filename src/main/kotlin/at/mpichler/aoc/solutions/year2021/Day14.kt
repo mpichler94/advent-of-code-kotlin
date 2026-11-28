@@ -33,6 +33,7 @@ open class Part14A : PartSolution() {
     }
 
     private var cache: MutableMap<Pair<String, Int>, Map<Char, Long>> = mutableMapOf()
+
     private fun replaceAndCount(pair: String, iteration: Int): Map<Char, Long> {
         if (cache.containsKey(pair to iteration)) {
             return cache[pair to iteration]!!

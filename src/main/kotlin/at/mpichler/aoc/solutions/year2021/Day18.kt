@@ -60,13 +60,15 @@ open class Part18A : PartSolution() {
             var rightPart = number.substring(pair.range.last + i + 1)
             val left = numberPattern.find(leftPart)
             if (left != null) {
-                leftPart = "${leftPart.substring(0, left.range.first)}${
+                leftPart =
+                    "${leftPart.substring(0, left.range.first)}${
                     (lAdd + left.value.reversed().toInt()).toString().reversed()
                 }${leftPart.substring(left.range.last + 1)}"
             }
             val right = numberPattern.find(number.substring(pair.range.last + i + 1))
             if (right != null) {
-                rightPart = "${rightPart.substring(0, right.range.first)}${rAdd + right.value.toInt()}${
+                rightPart =
+                    "${rightPart.substring(0, right.range.first)}${rAdd + right.value.toInt()}${
                     rightPart.substring(right.range.last + 1)
                 }"
             }

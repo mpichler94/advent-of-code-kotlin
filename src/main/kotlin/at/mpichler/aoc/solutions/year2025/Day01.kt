@@ -48,9 +48,10 @@ class Part1B : Part1A() {
         var code = 0
 
         inputs.forEach {
-            dial = applyCommand(dial, it) { count ->
-                code += count
-            }
+            dial =
+                applyCommand(dial, it) { count ->
+                    code += count
+                }
         }
 
         println(code)
