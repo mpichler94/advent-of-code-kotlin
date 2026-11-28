@@ -9,6 +9,9 @@ dependencies:
   - $libs.multik.default
   - $libs.logback.classic: runtime-only
 
+test-dependencies:
+  - $libs.mockwebserver
+
 settings:
   jvm:
     jdk:

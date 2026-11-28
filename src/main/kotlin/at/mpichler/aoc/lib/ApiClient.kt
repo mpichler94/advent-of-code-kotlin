@@ -24,6 +24,8 @@ internal class ApiClient(
     private val session: String,
     private val year: Int,
     private val day: Int,
+    private val baseUrl: URI = URI.create("https://adventofcode.com"),
+    private val fileAccess: FileAccess = FileAccess(),
 ) {
     companion object {
         private const val GREEN = "${27.toChar()}[32m"
@@ -41,6 +43,8 @@ internal class ApiClient(
             .connectTimeout(Duration.ofSeconds(30))
             .build()
 
+    private fun puzzleUri(path: String = ""): URI = URI.create("${baseUrl.toString().trimEnd('/')}/$year/day/$day$path")
+
     init {
         println("Initialize API client for $year day $day with token $session")
     }
@@ -50,7 +54,7 @@ internal class ApiClient(
 
         val request =
             HttpRequest.newBuilder()
-                .uri(URI.create("https://adventofcode.com/$year/day/$day"))
+                .uri(puzzleUri())
                 .timeout(Duration.ofMinutes(1))
                 .header("Cookie", "session=$session")
                 .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
@@ -67,13 +71,13 @@ internal class ApiClient(
         if (answers.isNotEmpty()) {
             val answer = answers[0].selectFirst("code")?.text()
             if (answer != null) {
-                FileAccess.saveAnswer(year, day, Part.A, answer)
+                fileAccess.saveAnswer(year, day, Part.A, answer)
             }
         }
         if (answers.size > 1) {
             val answer = answers[1].selectFirst("code")?.text()
             if (answer != null) {
-                FileAccess.saveAnswer(year, day, Part.B, answer)
+                fileAccess.saveAnswer(year, day, Part.B, answer)
             }
         }
 
@@ -91,7 +95,7 @@ internal class ApiClient(
 
         val request =
             HttpRequest.newBuilder()
-                .uri(URI.create("https://adventofcode.com/$year/day/$day/input"))
+                .uri(puzzleUri("/input"))
                 .timeout(Duration.ofMinutes(1))
                 .header("Cookie", "session=$session")
                 .header("User-Agent", "https://github.com/mpichler94/advent-of-code-kotlin by kingkriptor01@gmail.com")
@@ -118,7 +122,7 @@ internal class ApiClient(
 
         val request =
             HttpRequest.newBuilder()
-                .uri(URI.create("https://adventofcode.com/$year/day/$day/answer"))
+                .uri(puzzleUri("/answer"))
                 .timeout(Duration.ofMinutes(1))
                 .header("Content-Type", "application/x-www-form-urlencoded")
                 .header("Cookie", "session=$session")

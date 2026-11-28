@@ -42,7 +42,8 @@ To reformat you can use
 ```
 
 
-The existing test executes a puzzle solution and may access Advent of Code using the configured session token.
+Run the test suite with `./kotlin test`. Tests run offline: API calls use OkHttp MockWebServer locally, and cache tests use
+temporary directories and test tokens. They do not read or modify the configured session token or cache.
 
 The library is not yet available on Maven, so you need to check out or download 
 the repository and add the source files to your project manually.

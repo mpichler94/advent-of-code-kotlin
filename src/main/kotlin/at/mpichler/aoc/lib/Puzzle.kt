@@ -1,10 +1,18 @@
 package at.mpichler.aoc.lib
 
+import java.net.URI
+
+internal data class PuzzleDependencies(
+    val fileAccess: FileAccess = FileAccess(),
+    val apiBaseUrl: URI = URI.create("https://adventofcode.com"),
+)
+
 /** Handles the execution of the [PartSolution]s for a single puzzle-day. */
 internal class Puzzle(
     private val year: Int,
     private val day: Int,
     private val autoSubmit: Boolean,
+    private val dependencies: PuzzleDependencies = PuzzleDependencies(),
 ) {
     companion object {
         private const val GREEN = "${27.toChar()}[32m"
@@ -14,7 +22,8 @@ internal class Puzzle(
         private const val DEFAULT = "${27.toChar()}[00m"
     }
 
-    private val apiClient = ApiClient(FileAccess.getToken(), year, day)
+    private val fileAccess = dependencies.fileAccess
+    private val apiClient = ApiClient(fileAccess.getToken(), year, day, dependencies.apiBaseUrl, fileAccess)
 
     fun submit(part: Part, answer: String) {
         val submit: Boolean =
@@ -30,27 +39,27 @@ internal class Puzzle(
             return
         }
 
-        var savedAnswer = FileAccess.getAnswer(year, day, part)
+        var savedAnswer = fileAccess.getAnswer(year, day, part)
         if (savedAnswer == null) {
             apiClient.updateAnswers()
-            savedAnswer = FileAccess.getAnswer(year, day, part)
+            savedAnswer = fileAccess.getAnswer(year, day, part)
         }
 
-        val badAnswers = FileAccess.getBadAnswers(year, day, part)
+        val badAnswers = fileAccess.getBadAnswers(year, day, part)
         if (badAnswers.contains(answer)) {
             println(" $RED Fail $DEFAULT Value is incorrect and already submitted: $BLUE'$answer'$DEFAULT")
         } else if (savedAnswer == null) {
             val result = apiClient.submit(answer, part)
             if (result == ApiClient.Result.OK) {
-                FileAccess.saveAnswer(year, day, part, answer)
+                fileAccess.saveAnswer(year, day, part, answer)
             } else if (result == ApiClient.Result.INCORRECT) {
-                FileAccess.saveBadAnswer(year, day, part, answer)
+                fileAccess.saveBadAnswer(year, day, part, answer)
             } else if (result == ApiClient.Result.ALREADY_ANSWERED) {
                 println(" Answer submitted. $YELLOW No saved answer. $YELLOW")
                 return
             }
             println(" $GREEN OK $DEFAULT Answer submitted")
-        } else if (FileAccess.getAnswer(year, day, part) == answer) {
+        } else if (fileAccess.getAnswer(year, day, part) == answer) {
             println(" $GREEN OK $DEFAULT Already answered, values match. $BLUE'$answer'$DEFAULT")
         } else {
             println(
@@ -60,19 +69,19 @@ internal class Puzzle(
     }
 
     fun getExampleInput(): String {
-        var exampleInput = FileAccess.getExampleInput(year, day)
+        var exampleInput = fileAccess.getExampleInput(year, day)
         if (exampleInput == null) {
             exampleInput = apiClient.getExample()
-            FileAccess.saveExampleInput(year, day, exampleInput)
+            fileAccess.saveExampleInput(year, day, exampleInput)
         }
         return exampleInput
     }
 
     fun getInput(): String {
-        var input = FileAccess.getInput(year, day)
+        var input = fileAccess.getInput(year, day)
         if (input == null) {
             input = apiClient.getInput()
-            FileAccess.saveInput(year, day, input)
+            fileAccess.saveInput(year, day, input)
         }
         return input
     }
