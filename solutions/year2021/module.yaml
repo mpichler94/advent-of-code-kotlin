@@ -1,0 +1,27 @@
+product: jvm/app
+
+dependencies:
+  - //aoc-lib
+  - //solve-lib
+  - $libs.multik.default: runtime-only
+  - $libs.logback.classic: runtime-only
+
+test-dependencies:
+  - $libs.kotest.runner.junit5
+
+settings:
+  jvm:
+    jdk:
+      version: 25
+    mainClass: at.mpichler.aoc.solutions.year2021.Day01Kt
+  kotlin:
+    version: 2.4.21
+
+plugins:
+  ktfmt:
+    enabled: true
+    maxWidth: 120
+    removeUnusedImports: true
+    style: kotlinlang
+  heapy-detekt:
+    enabled: true

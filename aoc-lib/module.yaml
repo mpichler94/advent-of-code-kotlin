@@ -1,0 +1,53 @@
+product: jvm/lib
+description: Shared Advent of Code utilities for Kotlin solutions
+
+repositories:
+  - id: localMaven
+    url: mavenLocal
+    publish: true
+
+dependencies:
+  - $libs.jsoup
+
+test-dependencies:
+  - $libs.kotest.runner.junit5
+  - $libs.mockwebserver
+
+settings:
+  jvm:
+    jdk:
+      version: 25
+  kotlin:
+    version: 2.4.21
+  publishing:
+    enabled: true
+    group: io.github.mpichler94
+    artifactId: aoc-lib
+    version: 0.0.1
+    mavenCentral:
+      enabled: true
+      publishingMode: manual
+    signArtifacts: true
+    publishSources: true
+    pom:
+      url: https://github.com/mpichler94/advent-of-code-kotlin
+      scm: https://github.com/mpichler94/advent-of-code-kotlin.git
+      developers: 
+        - Marcel Pichler
+      licenses: 
+        - name: MIT
+          url: https://opensource.org/licenses/MIT
+
+plugins:
+  ktfmt:
+    enabled: true
+    maxWidth: 120
+    removeUnusedImports: true
+    style: kotlinlang
+  heapy-detekt:
+    enabled: true
+  kover:
+    enabled: true
+    minimumLineCoverage: 80
+    excludes:
+      - "at.mpichler.aoc.solutions.*"

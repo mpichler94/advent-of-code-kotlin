@@ -1,0 +1,35 @@
+product: jvm/lib
+description: Helper utilities to solve the Advent of Code puzzles.
+
+repositories:
+  - id: localMaven
+    url: mavenLocal
+    publish: true
+
+dependencies:
+  - $libs.multik.core: exported
+
+test-dependencies:
+  - $libs.kotest.runner.junit5
+  - $libs.multik.default
+
+settings:
+  jvm:
+    jdk:
+      version: 25
+  kotlin:
+    version: 2.4.21
+
+plugins:
+  ktfmt:
+    enabled: true
+    maxWidth: 120
+    removeUnusedImports: true
+    style: kotlinlang
+  heapy-detekt:
+    enabled: true
+  kover:
+    enabled: true
+    minimumLineCoverage: 80
+    excludes:
+      - "at.mpichler.aoc.solutions.*"

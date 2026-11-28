@@ -1,4 +1,15 @@
-modules: ['plugins/ktfmt', 'plugins/heapy-detekt', 'plugins/kover']
+modules:
+  - aoc-lib
+  - plugins/heapy-detekt
+  - plugins/kover
+  - plugins/ktfmt
+  - solutions/year2021
+  - solutions/year2022
+  - solutions/year2023
+  - solutions/year2024
+  - solutions/year2025
+  - solutions/year2026
+  - solve-lib
 plugins:
   - '//plugins/ktfmt'
   - '//plugins/heapy-detekt'

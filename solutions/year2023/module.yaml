@@ -1,0 +1,23 @@
+product: jvm/app
+
+dependencies:
+  - //aoc-lib
+  - //solve-lib
+  - $libs.logback.classic: runtime-only
+
+settings:
+  jvm:
+    jdk:
+      version: 25
+    mainClass: at.mpichler.aoc.solutions.year2023.Day01Kt
+  kotlin:
+    version: 2.4.21
+
+plugins:
+  ktfmt:
+    enabled: true
+    maxWidth: 120
+    removeUnusedImports: true
+    style: kotlinlang
+  heapy-detekt:
+    enabled: true
