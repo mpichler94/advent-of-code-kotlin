@@ -1,0 +1,51 @@
+name: Publish aoc-lib
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-aoc-lib
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate release tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          tag_version="${RELEASE_TAG#aoc-lib-v}"
+          module_version="$(awk '
+            /^  publishing:$/ { in_publishing = 1; next }
+            in_publishing && /^    version:/ { print $2; exit }
+            in_publishing && /^  [^ ]/ { exit }
+          ' aoc-lib/module.yaml)"
+
+          if [[ -z "$module_version" || "$tag_version" != "$module_version" ]]; then
+            echo "::error::Release tag '$RELEASE_TAG' must be aoc-lib-v${module_version}."
+            exit 1
+          fi
+
+      - name: Build aoc-lib
+        run: ./kotlin build -m aoc-lib
+
+      - name: Test, format, lint, and check coverage
+        run: ./kotlin check -m aoc-lib
+
+      - name: Publish to Maven Central
+        env:
+          KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_USERNAME: ${{ secrets.KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_USERNAME }}
+          KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_PASSWORD: ${{ secrets.KOTLIN_TOOLCHAIN_MAVEN_CENTRAL_PASSWORD }}
+          KOTLIN_TOOLCHAIN_SIGNING_KEY: ${{ secrets.KOTLIN_TOOLCHAIN_SIGNING_KEY }}
+          KOTLIN_TOOLCHAIN_SIGNING_KEY_PASSPHRASE: ${{ secrets.KOTLIN_TOOLCHAIN_SIGNING_KEY_PASSPHRASE }}
+        run: ./kotlin publish mavenCentral -m aoc-lib
