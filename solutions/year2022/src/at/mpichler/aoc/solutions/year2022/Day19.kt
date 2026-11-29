@@ -1,8 +1,8 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
-import at.mpichler.aoc.lib.ShortestPaths
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.ShortestPaths
 import kotlin.math.min
 
 open class Part19A : PartSolution() {

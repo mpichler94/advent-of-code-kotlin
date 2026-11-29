@@ -1,4 +1,4 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 import kotlin.time.TimeSource
 import kotlin.time.measureTime
@@ -35,6 +35,7 @@ data class Test(
  * This class will be implemented by you for each part of every puzzle. It defines how to parse the input, any
  * configurations before the computation and a test to verify the solution before submitting it.
  */
+@Suppress("TooManyFunctions")
 abstract class PartSolution {
     companion object {
         private const val GREEN = "${27.toChar()}[32m"

@@ -1,10 +1,10 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
+import java.net.URI
+import java.util.concurrent.TimeUnit
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import java.net.URI
-import java.util.concurrent.TimeUnit
 
 internal class MockAocServer : AutoCloseable {
     private val server = MockWebServer()

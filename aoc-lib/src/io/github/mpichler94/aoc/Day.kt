@@ -1,4 +1,4 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 import java.net.URI
 
@@ -18,6 +18,8 @@ import java.net.URI
  * @param day Day that is solved, should be `1 <= day <= 25`
  * @param partA Implementation of the solution for the first part of the puzzle
  * @param partB Optional implementation of the solution for the second part of the puzzle
+ * @param autoSubmit Whether the solution should be submitted without confirmation
+ * @param dependencies The services used to access the AoC Website and persistence
  */
 class Day
 private constructor(
@@ -36,6 +38,7 @@ private constructor(
         autoSubmit: Boolean = true,
     ) : this(year, day, partA, partB, autoSubmit, PuzzleDependencies())
 
+    @Suppress("LongParameterList")
     internal constructor(
         year: Int,
         day: Int,

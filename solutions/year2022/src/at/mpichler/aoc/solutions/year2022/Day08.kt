@@ -1,11 +1,15 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
 import kotlin.math.max
 import org.jetbrains.kotlinx.multik.api.mk
 import org.jetbrains.kotlinx.multik.api.zeros
-import org.jetbrains.kotlinx.multik.ndarray.data.*
+import org.jetbrains.kotlinx.multik.ndarray.data.D1
+import org.jetbrains.kotlinx.multik.ndarray.data.D2Array
+import org.jetbrains.kotlinx.multik.ndarray.data.MultiArray
+import org.jetbrains.kotlinx.multik.ndarray.data.get
+import org.jetbrains.kotlinx.multik.ndarray.data.set
 import org.jetbrains.kotlinx.multik.ndarray.operations.any
 
 open class Part8A : PartSolution() {

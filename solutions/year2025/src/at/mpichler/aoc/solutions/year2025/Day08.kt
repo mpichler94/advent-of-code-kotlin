@@ -1,9 +1,9 @@
 package at.mpichler.aoc.solutions.year2025
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
-import at.mpichler.aoc.lib.Vector3i
-import at.mpichler.aoc.lib.combinations
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.Vector3i
+import io.github.mpichler94.aoc.combinations
 
 open class Part8A : PartSolution() {
     internal lateinit var boxes: List<Vector3i>

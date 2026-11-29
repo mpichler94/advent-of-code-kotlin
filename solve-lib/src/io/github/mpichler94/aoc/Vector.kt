@@ -1,4 +1,4 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 import kotlin.math.absoluteValue
 import kotlin.math.max

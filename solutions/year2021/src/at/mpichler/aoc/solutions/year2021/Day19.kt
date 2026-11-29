@@ -1,6 +1,10 @@
 package at.mpichler.aoc.solutions.year2021
 
-import at.mpichler.aoc.lib.*
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.Order
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.Vector3i
+import io.github.mpichler94.aoc.combinations
 
 open class Part19A : PartSolution() {
     private lateinit var scanners: List<Scanner>

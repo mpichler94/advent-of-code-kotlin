@@ -1,9 +1,9 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
-import at.mpichler.aoc.lib.Vector2i
-import at.mpichler.aoc.lib.moves
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.Vector2i
+import io.github.mpichler94.aoc.moves
 
 open class Part23A : PartSolution() {
     private lateinit var elves: MutableMap<Vector2i, Elf>
@@ -52,8 +52,8 @@ open class Part23A : PartSolution() {
     }
 
     private fun getBounds(): Int {
-        val min = elves.values.map { it.pos }.reduce { acc, elf -> at.mpichler.aoc.lib.min(acc, elf) }
-        val max = elves.values.map { it.pos }.reduce { acc, elf -> at.mpichler.aoc.lib.max(acc, elf) }
+        val min = elves.values.map { it.pos }.reduce { acc, elf -> io.github.mpichler94.aoc.min(acc, elf) }
+        val max = elves.values.map { it.pos }.reduce { acc, elf -> io.github.mpichler94.aoc.max(acc, elf) }
         val diff = (max - min + 1)
 
         return diff.x * diff.y - elves.size

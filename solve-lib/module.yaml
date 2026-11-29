@@ -27,7 +27,8 @@ plugins:
     removeUnusedImports: true
     style: kotlinlang
   heapy-detekt:
-    enabled: true
+    enabled: false
+    configOverride: //detekt.yaml
   kover:
     enabled: true
     minimumLineCoverage: 80

@@ -1,6 +1,11 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.*
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.Order
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.Vector3i
+import io.github.mpichler94.aoc.max
+import io.github.mpichler94.aoc.min
 
 open class Part18A : PartSolution() {
     lateinit var cubes: List<Vector3i>

@@ -1,4 +1,4 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 import java.net.URI
 

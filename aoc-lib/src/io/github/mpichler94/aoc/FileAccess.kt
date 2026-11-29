@@ -1,8 +1,10 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 import java.io.File
+import java.util.*
 
 /** Handles access to the cached files and session token. */
+@Suppress("TooManyFunctions")
 internal class FileAccess(
     private val configDir: File = File(System.getProperty("user.home", ""), ".config/adventofcode"),
     private val session: String? = null,
@@ -15,7 +17,8 @@ internal class FileAccess(
     }
 
     private fun getFilePrefix(year: Int, day: Int): String {
-        return "${getToken().takeLast(10)}/${year}_${"%02d".format(day)}"
+        @Suppress("MagicNumber")
+        return "${getToken().takeLast(10)}/${year}_${"%02d".format(Locale.ENGLISH, day)}"
     }
 
     private fun getStringFromFile(fileName: String): String? {

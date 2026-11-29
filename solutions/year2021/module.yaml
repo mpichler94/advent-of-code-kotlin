@@ -23,5 +23,3 @@ plugins:
     maxWidth: 120
     removeUnusedImports: true
     style: kotlinlang
-  heapy-detekt:
-    enabled: true

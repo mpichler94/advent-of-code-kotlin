@@ -1,7 +1,5 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
-import org.jsoup.Jsoup
-import org.jsoup.nodes.Document
 import java.io.IOException
 import java.net.URI
 import java.net.URLEncoder
@@ -11,26 +9,28 @@ import java.net.http.HttpRequest.BodyPublishers
 import java.net.http.HttpResponse.BodyHandlers
 import java.nio.charset.StandardCharsets
 import java.time.Duration
+import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
 
 /**
  * Handles access to the Advent of Code Website and REST API. The client provides convenience functions to get the
  * puzzle input and submit solutions.
  *
- * @property session The session token of the user
- * @property year The year for the puzzle
- * @property day The day for the puzzle
+ * @param session The session token of the user
+ * @param year The year for the puzzle
+ * @param day The day for the puzzle
+ * @param baseUrl The base URL of the Advent of Code website
+ * @param fileAccess The file access object for the persistence services
  */
 internal class ApiClient(
     private val session: String,
     private val year: Int,
     private val day: Int,
     private val baseUrl: URI = URI.create("https://adventofcode.com"),
-    private val fileAccess: io.github.mpichler94.FileAccess = FileAccess(),
+    private val fileAccess: FileAccess = FileAccess(),
 ) {
     companion object {
-        private const val GREEN = "${27.toChar()}[32m"
         private const val RED = "${27.toChar()}[31m"
-        private const val YELLOW = "${27.toChar()}[33m"
         private const val BLUE = "${27.toChar()}[34m"
         private const val DEFAULT = "${27.toChar()}[00m"
         private const val BG_GREEN = "${27.toChar()}[42m"
@@ -61,6 +61,7 @@ internal class ApiClient(
                 .build()
 
         val data = client.send(request, BodyHandlers.ofString())
+        @Suppress("MagicNumber")
         if (data.statusCode() < 200 || data.statusCode() >= 300) {
             println("ERROR: Request for input failed with code ${data.statusCode()}: ${data.headers()}")
             throw IOException("Cannot get puzzle page")
@@ -94,7 +95,7 @@ internal class ApiClient(
     fun getExample(): String {
         val document = getPuzzlePage()
 
-        return document.selectFirst("pre")?.wholeText() ?: ""
+        return document.selectFirst("pre")?.wholeText().orEmpty()
     }
 
     /**
@@ -115,6 +116,7 @@ internal class ApiClient(
                 .build()
 
         val data = client.send(request, BodyHandlers.ofString())
+        @Suppress("MagicNumber")
         if (data.statusCode() < 200 || data.statusCode() >= 300) {
             println("ERROR: Request for input failed with code ${data.statusCode()}: ${data.headers()}")
             return ""
@@ -135,6 +137,7 @@ internal class ApiClient(
      * @param part The part of the puzzle to submit the answer for.
      * @return The result of the submission.
      */
+    @Suppress("ReturnCount")
     fun submit(answer: String, part: Part): Result {
         println("Submitting answer $BLUE'$answer'$DEFAULT for $year day $day")
 
@@ -152,6 +155,7 @@ internal class ApiClient(
                 .build()
 
         val data = client.send(request, BodyHandlers.ofString())
+        @Suppress("MagicNumber")
         if (data.statusCode() < 200 || data.statusCode() >= 300) {
             println("${RED}RROR$DEFAULT: Request for answer failed with code ${data.statusCode()}: ${data.headers()}")
             return Result.IO_ERROR

@@ -32,9 +32,9 @@ settings:
     pom:
       url: https://github.com/mpichler94/advent-of-code-kotlin
       scm: https://github.com/mpichler94/advent-of-code-kotlin.git
-      developers: 
+      developers:
         - Marcel Pichler
-      licenses: 
+      licenses:
         - name: MIT
           url: https://opensource.org/licenses/MIT
 
@@ -46,6 +46,7 @@ plugins:
     style: kotlinlang
   heapy-detekt:
     enabled: true
+    configOverride: //detekt.yaml
   kover:
     enabled: true
     minimumLineCoverage: 80

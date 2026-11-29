@@ -1,7 +1,7 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
 import kotlin.math.absoluteValue
 
 open class Part10A : PartSolution() {
@@ -197,7 +197,7 @@ open class Part10A : PartSolution() {
         addx -11
         noop
         noop
-        noop      
+        noop
         """
             .trimIndent()
     }

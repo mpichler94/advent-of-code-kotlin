@@ -1,4 +1,4 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 class Graph {
     private val vertices = mutableMapOf<String, Vertex>()

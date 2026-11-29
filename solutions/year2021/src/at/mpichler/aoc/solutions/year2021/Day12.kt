@@ -1,8 +1,8 @@
 package at.mpichler.aoc.solutions.year2021
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.Graph
-import at.mpichler.aoc.lib.PartSolution
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.Graph
+import io.github.mpichler94.aoc.PartSolution
 
 open class Part12A : PartSolution() {
     private lateinit var graph: Graph

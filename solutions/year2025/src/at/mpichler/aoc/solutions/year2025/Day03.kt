@@ -1,7 +1,7 @@
 package at.mpichler.aoc.solutions.year2025
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
 
 open class Part3A : PartSolution() {
     internal lateinit var banks: List<List<Int>>

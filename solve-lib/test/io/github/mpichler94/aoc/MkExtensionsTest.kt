@@ -1,10 +1,10 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
-import org.jetbrains.kotlinx.multik.api.d2arrayIndices
-import org.jetbrains.kotlinx.multik.api.mk
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import org.jetbrains.kotlinx.multik.api.d2arrayIndices
+import org.jetbrains.kotlinx.multik.api.mk
 
 class MkExtensionsTest {
     @Test

@@ -1,24 +1,7 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 import java.util.PriorityQueue
 import kotlin.collections.ArrayDeque
-import kotlin.collections.Iterable
-import kotlin.collections.Iterator
-import kotlin.collections.List
-import kotlin.collections.Map
-import kotlin.collections.MutableMap
-import kotlin.collections.contains
-import kotlin.collections.first
-import kotlin.collections.get
-import kotlin.collections.isNotEmpty
-import kotlin.collections.listOf
-import kotlin.collections.map
-import kotlin.collections.minOf
-import kotlin.collections.mutableListOf
-import kotlin.collections.mutableMapOf
-import kotlin.collections.putAll
-import kotlin.collections.reverse
-import kotlin.collections.set
 
 /**
  * Traversal through a graph. To perform a traversal, set the start node(s) and call [goTo] to start the traversal.

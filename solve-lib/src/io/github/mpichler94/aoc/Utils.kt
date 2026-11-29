@@ -1,4 +1,4 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 fun <T> product(list: Iterable<T>): Iterable<Pair<T, T>> {
     return buildList {

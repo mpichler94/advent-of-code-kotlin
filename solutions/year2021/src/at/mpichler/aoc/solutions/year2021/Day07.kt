@@ -1,7 +1,7 @@
 package at.mpichler.aoc.solutions.year2021
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
 import kotlin.math.absoluteValue
 import org.jetbrains.kotlinx.multik.api.d1array
 import org.jetbrains.kotlinx.multik.api.mk

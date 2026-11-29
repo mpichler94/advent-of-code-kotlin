@@ -1,4 +1,4 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

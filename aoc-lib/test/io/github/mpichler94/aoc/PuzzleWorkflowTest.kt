@@ -1,12 +1,12 @@
-package io.github.mpichler94
+package io.github.mpichler94.aoc
 
-import okhttp3.mockwebserver.MockResponse
-import org.junit.jupiter.api.io.TempDir
 import java.net.URI
 import java.nio.file.Path
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import okhttp3.mockwebserver.MockResponse
+import org.junit.jupiter.api.io.TempDir
 
 class PuzzleWorkflowTest {
     @TempDir lateinit var tempDir: Path

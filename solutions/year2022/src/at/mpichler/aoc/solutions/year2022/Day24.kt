@@ -1,6 +1,12 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.*
+import io.github.mpichler94.aoc.AStar
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.Order
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.Traversal
+import io.github.mpichler94.aoc.Vector2i
+import io.github.mpichler94.aoc.moves
 
 open class Part24A : PartSolution() {
     private var width = 0

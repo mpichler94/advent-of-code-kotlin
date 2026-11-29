@@ -1,6 +1,10 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.*
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.Vector2i
+import io.github.mpichler94.aoc.get
+import io.github.mpichler94.aoc.set
 import kotlin.math.max
 import kotlin.math.min
 import org.jetbrains.kotlinx.multik.api.mk

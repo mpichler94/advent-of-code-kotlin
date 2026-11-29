@@ -1,9 +1,22 @@
 package at.mpichler.aoc.solutions.year2022
 
-import at.mpichler.aoc.lib.Day
-import at.mpichler.aoc.lib.PartSolution
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
 import java.util.*
+import kotlin.Int
+import kotlin.Long
+import kotlin.Pair
+import kotlin.String
 import kotlin.collections.ArrayDeque
+import kotlin.collections.MutableList
+import kotlin.collections.indices
+import kotlin.collections.mapIndexed
+import kotlin.collections.withIndex
+import kotlin.repeat
+import kotlin.text.split
+import kotlin.text.toInt
+import kotlin.text.toLong
+import kotlin.text.trim
 
 open class Part20A : PartSolution() {
     lateinit var numbers: ArrayDeque<Pair<Long, Int>>

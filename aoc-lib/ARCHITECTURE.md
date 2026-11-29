@@ -116,6 +116,6 @@ The internal `PuzzleDependencies` and `Day` test constructor allow tests to inje
 The tests use `@TempDir` and `MockAocServer`,
 so they do not need the real Advent of Code site or the developer's configured token and cache.
 
-See [`PuzzleWorkflowTest.kt`](test/at/mpichler/aoc/lib/PuzzleWorkflowTest.kt),
-[`ApiClientTest.kt`](test/at/mpichler/aoc/lib/ApiClientTest.kt), and
-[`FileAccessTest.kt`](test/at/mpichler/aoc/lib/FileAccessTest.kt).
+See [`PuzzleWorkflowTest.kt`](test/io.github.mpichler94/PuzzleWorkflowTest.kt),
+[`ApiClientTest.kt`](test/io.github.mpichler94/ApiClientTest.kt), and
+[`FileAccessTest.kt`](test/io.github.mpichler94/FileAccessTest.kt).

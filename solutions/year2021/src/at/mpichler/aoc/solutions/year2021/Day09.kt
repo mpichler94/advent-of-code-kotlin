@@ -1,6 +1,11 @@
 package at.mpichler.aoc.solutions.year2021
 
-import at.mpichler.aoc.lib.*
+import io.github.mpichler94.aoc.BreadthFirst
+import io.github.mpichler94.aoc.Day
+import io.github.mpichler94.aoc.PartSolution
+import io.github.mpichler94.aoc.Vector2i
+import io.github.mpichler94.aoc.get
+import io.github.mpichler94.aoc.neighborPositions
 import org.jetbrains.kotlinx.multik.api.mk
 import org.jetbrains.kotlinx.multik.api.ndarray
 import org.jetbrains.kotlinx.multik.ndarray.data.D2Array

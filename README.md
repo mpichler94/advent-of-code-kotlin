@@ -44,6 +44,14 @@ dependencies:
     - io.github.mpichler94:aoc-lib:0.0.1
 ```
 
+
+Puzzle inputs are different for each user, so the library needs your session
+token to get the puzzle inputs for your specific user.
+You can get the session token from your browser cookies after you are logged in on https://adventofcode.com.
+Check this [post from Stackexchange](https://superuser.com/a/1114501) for help.
+Then you need to create a file with path `~/.config/adventofcode/token` containing the session token without whitespace or newlines.
+On Windows, the path will be `C:\User\<username>\.config\adventofcode\token`.
+
 To solve a puzzle, you need to implement the `PartSolution` for each part of the puzzle.
 Then create a `Day` object in the `main` function and run it.
 The following snippet shows an example:
@@ -121,10 +129,3 @@ Library tests run offline: API calls use OkHttp MockWebServer locally, and cache
 temporary directories and test tokens. 
 They do not read or modify the configured session token or cache.
 
-Puzzle inputs are different for each user, so the library needs your session 
-token to get the puzzle inputs for your specific user. You can get the session 
-token from your browser cookies after you are logged in on https://adventofcode.com. 
-Check this [post from Stackexchange](https://superuser.com/a/1114501) for help. Then you need to create a 
-file with path `~/.config/adventofcode/token` containing the session token without 
-whitespace or newlines. On Windows, the path will be 
-`C:\User\<username>\.config\adventofcode\token`.
