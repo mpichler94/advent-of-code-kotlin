@@ -24,7 +24,7 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          tag_version="${RELEASE_TAG#aoc-lib-v}"
+          tag_version="${RELEASE_TAG#v}"
           module_version="$(awk '
             /^  publishing:$/ { in_publishing = 1; next }
             in_publishing && /^    version:/ { print $2; exit }
@@ -32,7 +32,7 @@ jobs:
           ' aoc-lib/module.yaml)"
 
           if [[ -z "$module_version" || "$tag_version" != "$module_version" ]]; then
-            echo "::error::Release tag '$RELEASE_TAG' must be aoc-lib-v${module_version}."
+            echo "::error::Release tag '$RELEASE_TAG' must be v${module_version}."
             exit 1
           fi
 
